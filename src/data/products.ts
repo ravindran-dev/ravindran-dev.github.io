@@ -226,14 +226,23 @@ export const products: Product[] = [
     latestTag: "1.0.23",
     releaseDate: "2026-11-11",
     developmentVersion: "1.2.0 (Windows package manifest)",
-    downloads: [{
-      label: "Hertix for Android",
-      platform: "Android 8+ · arm64-v8a and x86_64",
-      format: "APK",
-      url: "https://github.com/ravindran-dev/Hertix/releases/download/v1.0.23/app-release.apk",
-      size: 124958283,
-      sha256: "f0097f28c6b6bc2750dcef25591ca6a52b8d655f8ae10ba2b4aa752241870345",
-    }],
+    downloads: [
+      {
+        label: "Hertix Terminal TUI Installer",
+        platform: "Linux · Bash / Zsh (Python 3 + mpv)",
+        format: "SH",
+        url: "https://ravindran-dev.github.io/hertix/install.sh",
+        size: 2048,
+      },
+      {
+        label: "Hertix for Android",
+        platform: "Android 8+ · arm64-v8a and x86_64",
+        format: "APK",
+        url: "https://github.com/ravindran-dev/Hertix/releases/download/v1.0.23/app-release.apk",
+        size: 124958283,
+        sha256: "f0097f28c6b6bc2750dcef25591ca6a52b8d655f8ae10ba2b4aa752241870345",
+      },
+    ],
     releaseHistory: [
       { version: "1.0.23", date: "2026-11-11", summary: "Expanded regional and transliterated synchronized-lyrics lookup; improved playback-change cancellation and compatibility with older library records.", url: "https://github.com/ravindran-dev/Hertix/releases/tag/v1.0.23" },
       { version: "1.0.22", date: "2026-11-08", summary: "Improved regional lyrics search, playlist downloads and retries; restored completed-track state for older jobs.", url: "https://github.com/ravindran-dev/Hertix/releases/tag/v1.0.22" },
@@ -241,8 +250,8 @@ export const products: Product[] = [
       { version: "1.0.20", date: "2026-11-08", summary: "Refined translucent confirmation, file-selection and update surfaces.", url: "https://github.com/ravindran-dev/Hertix/releases/tag/v1.0.20" },
       { version: "1.0.19", date: "2026-11-08", summary: "Release notes link to the v1.0.18 to v1.0.19 comparison.", url: "https://github.com/ravindran-dev/Hertix/releases/tag/v1.0.19" },
     ],
-    platforms: ["Android 8+ (arm64-v8a, x86_64)", "Windows x64"],
-    languages: ["Kotlin", "TypeScript", "Rust"],
+    platforms: ["Android 8+ (arm64-v8a, x86_64)", "Windows x64", "Linux (Terminal TUI)"],
+    languages: ["Kotlin", "TypeScript", "Rust", "Python"],
     stack: ["Jetpack Compose", "Media3", "React", "Tauri 2", "SQLite"],
     features: [
       { title: "Local music library", description: "Browse phone music and completed downloads, with playlists, favorites and listening history." },
@@ -252,6 +261,7 @@ export const products: Product[] = [
     ],
     architecture: "Android owns playback, media access and durable library state through native services. Windows uses a React and TypeScript interface, a Tauri Rust runtime, and SQLite-backed task history. Optional account sync is separate from local playback.",
     install: [
+      { label: "Linux Terminal TUI (One-Line Install)", command: "curl -fsSL https://ravindran-dev.github.io/hertix/install.sh | bash", note: "Installs the `hertix` command for Bash and Zsh without cloning. Run `hertix` to sign in and launch the player." },
       { label: "Android from source", command: "git clone https://github.com/ravindran-dev/Hertix.git\ncd Hertix\n./android/gradlew -p android :app:assembleDebug", note: "Requires JDK 17 and Android SDK platform 36. The local debug APK is not an official download." },
       { label: "Windows development", command: "npm ci\nnpm run engines:install\nnpm run tauri dev", note: "Requires Windows, Node.js 22.16+, Rust/MSVC, C++ Build Tools, Windows SDK and WebView2." },
     ],
