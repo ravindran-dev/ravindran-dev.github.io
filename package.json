@@ -3,7 +3,8 @@
   "version": "2.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/mail-server.mjs & next dev",
+    "mail:server": "node scripts/mail-server.mjs",
     "sync:releases": "node scripts/sync-releases.mjs",
     "build": "npm run sync:releases && next build",
     "start": "next start",

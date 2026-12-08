@@ -1,8 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { PERSONAL_INFO } from "@/data/portfolioData";
+import {
+  buildGmailComposeUrl,
+  buildMailtoUrl,
+  getContactApiEndpoint,
+  sendContactMessage,
+} from "@/lib/contactDelivery";
 import { PageWrapper } from "@/components/ui/PageWrapper";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card } from "@/components/ui/Card";
@@ -35,39 +41,41 @@ export default function ContactPage() {
     message: "",
   });
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const prefillEmail = params.get("email");
+    if (prefillEmail) {
+      setFormData((prev) => ({ ...prev, email: prefillEmail }));
+    }
+  }, []);
+
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(PERSONAL_INFO.email);
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
   };
 
+  const mailtoFallbackHref = buildMailtoUrl(formData);
+  const gmailFallbackHref = buildGmailComposeUrl(formData);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
     setError(null);
 
+    const hasDirectBackend =
+      Boolean(getContactApiEndpoint()) ||
+      Boolean(process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY) ||
+      Boolean(process.env.NEXT_PUBLIC_FORMSPREE_ID);
+
+    if (!hasDirectBackend) {
+      window.open(gmailFallbackHref, "_blank", "noopener,noreferrer");
+      setSuccess(true);
+      return;
+    }
+
+    setLoading(true);
     try {
-      const res = await fetch("https://formsubmit.co/ajax/ravindrans.dev@gmail.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          _subject: `[Portfolio Inquiry] ${formData.subject || "New message from " + formData.name}`,
-          message: formData.message,
-          _template: "table",
-        }),
-      });
-
-      const data = await res.json();
-
-      if (!res.ok && data.success === "false") {
-        throw new Error(data.message || "Failed to deliver message.");
-      }
-
+      await sendContactMessage(formData);
       setSuccess(true);
       setFormData({
         name: "",
@@ -75,9 +83,13 @@ export default function ContactPage() {
         subject: "",
         message: "",
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      setError(err.message || "Unable to send message automatically. Please email directly.");
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Unable to send message automatically. Send via Gmail or your email app below."
+      );
     } finally {
       setLoading(false);
     }
@@ -265,9 +277,29 @@ export default function ContactPage() {
             </div>
 
             {error && (
-              <div className="mb-5 p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 flex items-start gap-2.5 text-xs sm:text-sm">
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                <span>{error}</span>
+              <div className="mb-5 p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 flex flex-col gap-3 text-xs sm:text-sm">
+                <div className="flex items-start gap-2.5">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>{error}</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href={gmailFallbackHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#ffe17c] hover:bg-[#f5d45d] text-[#171e19] font-mono text-[11px] font-bold"
+                  >
+                    <span>Send via Gmail</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href={mailtoFallbackHref}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-border bg-surface text-foreground hover:border-[#ffe17c] font-mono text-[11px] font-bold"
+                  >
+                    <span>Open Email App</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
               </div>
             )}
 
@@ -277,18 +309,27 @@ export default function ContactPage() {
                   <Check className="w-6 h-6" />
                 </div>
                 <h4 className="text-base font-bold text-foreground font-heading">
-                  Message Sent Successfully!
+                  Ready in Google Gmail!
                 </h4>
                 <p className="text-xs sm:text-sm text-muted max-w-sm mx-auto leading-relaxed">
-                  Thank you for reaching out. Your message has been delivered directly to <strong>{PERSONAL_INFO.email}</strong>.
+                  Your message to <strong>{PERSONAL_INFO.email}</strong> has been opened in Gmail. Click Send in the Gmail tab to deliver it.
                 </p>
-                <div className="pt-3">
+                <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
+                  <a
+                    href={gmailFallbackHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#ffe17c] hover:bg-[#f5d45d] text-[#171e19] text-xs font-bold"
+                  >
+                    <span>Open Gmail Again</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
                   <button
                     type="button"
                     onClick={() => setSuccess(false)}
-                    className="text-xs font-bold text-[#ffe17c] hover:underline"
+                    className="text-xs font-bold text-[#171e19] dark:text-[#ffe17c] hover:underline"
                   >
-                    Send another message
+                    Edit or send another
                   </button>
                 </div>
               </div>
@@ -297,7 +338,7 @@ export default function ContactPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="font-mono text-muted block text-xs">
-                      Your Name <span className="text-[#ffe17c]">*</span>
+                      Your Name <span className="text-[#d97706] dark:text-[#ffe17c]">*</span>
                     </label>
                     <input
                       type="text"
@@ -313,7 +354,7 @@ export default function ContactPage() {
 
                   <div className="space-y-1.5">
                     <label className="font-mono text-muted block text-xs">
-                      Your Email <span className="text-[#ffe17c]">*</span>
+                      Your Email <span className="text-[#d97706] dark:text-[#ffe17c]">*</span>
                     </label>
                     <input
                       type="email"
@@ -345,7 +386,7 @@ export default function ContactPage() {
 
                 <div className="space-y-1.5">
                   <label className="font-mono text-muted block text-xs">
-                    Message <span className="text-[#ffe17c]">*</span>
+                    Message <span className="text-[#d97706] dark:text-[#ffe17c]">*</span>
                   </label>
                   <textarea
                     rows={5}
@@ -359,23 +400,34 @@ export default function ContactPage() {
                   />
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full py-3.5 rounded-xl bg-[#ffe17c] hover:bg-[#f5d45d] disabled:opacity-60 text-[#171e19] text-xs sm:text-sm font-bold shadow-xs transition-transform hover:scale-[1.01] flex items-center justify-center gap-2"
-                >
-                  {loading ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Sending Message...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-4 h-4" />
-                      <span>Send Direct Message</span>
-                    </>
-                  )}
-                </button>
+                <div className="flex flex-col sm:flex-row gap-2.5">
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="flex-1 py-3.5 rounded-xl bg-[#ffe17c] hover:bg-[#f5d45d] disabled:opacity-60 text-[#171e19] text-xs sm:text-sm font-bold shadow-xs transition-transform hover:scale-[1.01] flex items-center justify-center gap-2"
+                  >
+                    {loading ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Sending Message...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-4 h-4" />
+                        <span>Send Direct Message</span>
+                      </>
+                    )}
+                  </button>
+                  <a
+                    href={gmailFallbackHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 py-3.5 rounded-xl border border-border bg-surface hover:border-[#ffe17c] text-foreground text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-1.5 shrink-0"
+                  >
+                    <span>Send via Gmail</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                </div>
               </form>
             )}
           </Card>
