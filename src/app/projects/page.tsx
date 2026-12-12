@@ -63,29 +63,29 @@ export default function ProjectsPage() {
               : PROJECTS.filter((p) => p.category === cat).length;
 
           return (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setSelectedCategory(cat)}
-              className={cn(
-                "px-4 py-2 rounded-full text-xs font-semibold transition-all shrink-0 select-none flex items-center gap-1.5",
-                isSelected
-                  ? "bg-[#ffe17c] text-[#171e19] shadow-xs font-bold"
-                  : "bg-surface-muted border border-border/80 text-muted hover:text-foreground hover:bg-surface"
-              )}
-            >
-              <span>{cat}</span>
-              <span
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setSelectedCategory(cat)}
                 className={cn(
-                  "text-[10px] px-1.5 py-0.2 rounded-full font-mono",
+                  "px-4 py-2 rounded-none text-[11px] font-pixel uppercase transition-all shrink-0 select-none flex items-center gap-1.5 border-2",
                   isSelected
-                    ? "bg-[#171e19]/15 text-[#171e19]"
-                    : "bg-surface border border-border/60 text-muted"
+                    ? "bg-[#ffe17c] text-[#171e19] border-[#171e19] shadow-[3px_3px_0_0_var(--pixel-shadow)] font-bold"
+                    : "bg-surface-muted border-border text-muted hover:text-foreground hover:border-[#ffe17c]"
                 )}
               >
-                {count}
-              </span>
-            </button>
+                <span>{cat}</span>
+                <span
+                  className={cn(
+                    "text-[10px] px-1.5 py-0.2 rounded-none font-mono border",
+                    isSelected
+                      ? "bg-[#171e19]/15 border-[#171e19]/25 text-[#171e19]"
+                      : "bg-surface border-border text-muted"
+                  )}
+                >
+                  {count}
+                </span>
+              </button>
           );
         })}
       </div>
@@ -110,12 +110,12 @@ export default function ProjectsPage() {
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-border/60">
                     <div className="space-y-1.5">
                       <div className="flex items-center gap-2.5">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#ffe17c]/15 text-[#171e19] dark:text-[#ffe17c] border border-[#ffe17c]/30">
+                        <span className="inline-flex items-center gap-1.5 text-[10px] font-pixel uppercase font-bold px-2.5 py-0.5 rounded-none bg-[#ffe17c]/15 text-[#171e19] dark:text-[#ffe17c] border-2 border-[#ffe17c]/40">
                           <Icon className="w-3.5 h-3.5" />
                           <span>{project.category}</span>
                         </span>
                         {project.featured && (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#171e19] dark:text-[#ffe17c] font-bold px-2 py-0.5 rounded bg-[#ffe17c]/25 border border-[#ffe17c]/40">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-pixel uppercase text-[#171e19] dark:text-[#ffe17c] font-bold px-2 py-0.5 rounded-none bg-[#ffe17c]/25 border-2 border-[#ffe17c]/50">
                             <Zap className="w-3 h-3 text-[#ffe17c]" />
                             <span>Featured Project</span>
                           </span>
@@ -237,7 +237,7 @@ export default function ProjectsPage() {
         </Link>
         <Link
           href="/skills"
-          className="inline-flex items-center gap-1.5 text-sm font-bold text-[#171e19] bg-[#ffe17c] hover:bg-[#f5d45d] px-4 py-2 rounded-xl shadow-xs transition-all hover:scale-105"
+          className="inline-flex items-center gap-1.5 text-xs font-pixel uppercase font-bold px-4 py-2 pixel-btn-primary"
         >
           <span>View Technical Skills</span>
           <ArrowRight className="w-4 h-4" />

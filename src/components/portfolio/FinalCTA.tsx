@@ -61,23 +61,23 @@ export function FinalCTA() {
 
   return (
     <motion.section
-      initial={{ opacity: 0, scale: 0.98 }}
-      whileInView={{ opacity: 1, scale: 1 }}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.6 }}
-      className="relative overflow-hidden rounded-3xl sm:rounded-[2.5rem] bg-[#ffe17c] text-[#171e19] p-6 sm:p-12 lg:p-16 my-10 sm:my-16 shadow-2xl"
+      transition={{ duration: 0.4 }}
+      className="relative overflow-hidden rounded-none border-2 border-[#171e19] bg-[#ffe17c] text-[#171e19] p-6 sm:p-12 lg:p-16 my-10 sm:my-16 shadow-[8px_8px_0_0_#171e19] dark:shadow-[8px_8px_0_0_#0a0e0b]"
     >
-      {/* Background Decorative Element: Massive 'Anton' text overlay with 10% opacity */}
+      {/* Background Decorative Element: Massive pixel text overlay with 10% opacity */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden opacity-10">
-        <span className="font-display text-[14vw] tracking-tighter uppercase whitespace-nowrap text-[#171e19]">
+        <span className="font-display text-[13vw] tracking-tighter uppercase whitespace-nowrap text-[#171e19]">
           SYSTEMS · AI · RUNTIMES
         </span>
       </div>
 
       {/* Centralized Stack */}
       <div className="relative z-10 max-w-3xl mx-auto text-center space-y-4 sm:space-y-5">
-        <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-[#171e19] text-white text-[10px] sm:text-xs font-mono uppercase tracking-wider sm:tracking-widest font-bold mx-auto">
-          <span className="w-2 h-2 rounded-full bg-[#ffe17c] animate-pulse" />
+        <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-none border-2 border-[#171e19] bg-[#171e19] text-white text-[10px] font-pixel uppercase tracking-wider font-bold mx-auto shadow-[3px_3px_0_0_rgba(23,30,25,0.35)]">
+          <span className="w-2 h-2 rounded-none bg-[#ffe17c] animate-pulse" />
           <span>OPEN FOR SDE &amp; SYSTEMS OPPORTUNITIES</span>
         </div>
 
@@ -85,14 +85,14 @@ export function FinalCTA() {
           LET&apos;S BUILD SOMETHING RELENTLESS.
         </h2>
 
-        <p className="font-sans font-medium text-sm sm:text-xl text-[#171e19]/85 max-w-xl mx-auto leading-relaxed">
+        <p className="font-sans font-medium text-sm sm:text-lg text-[#171e19]/85 max-w-xl mx-auto leading-relaxed">
           Ready to deploy low-level systems, edge AI inference pipelines, and mission-critical software.
         </p>
 
         {/* Direct Email Connect Form */}
         {submitted ? (
           <div className="pt-2 max-w-lg mx-auto">
-            <div className="p-4 rounded-2xl bg-[#171e19] text-white flex items-center justify-between gap-3 shadow-xl">
+            <div className="p-4 rounded-none border-2 border-[#171e19] bg-[#171e19] text-white flex items-center justify-between gap-3 shadow-[4px_4px_0_0_rgba(23,30,25,0.4)]">
               <div className="flex items-center gap-2.5 text-left">
                 <Check className="w-5 h-5 text-[#ffe17c] shrink-0" />
                 <span className="text-xs sm:text-sm font-sans">
@@ -102,7 +102,7 @@ export function FinalCTA() {
               <button
                 type="button"
                 onClick={() => setSubmitted(false)}
-                className="text-xs font-mono font-bold text-[#ffe17c] hover:underline shrink-0"
+                className="text-xs font-pixel font-bold text-[#ffe17c] hover:underline shrink-0"
               >
                 Send another
               </button>
@@ -117,12 +117,12 @@ export function FinalCTA() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email to connect..."
                 required
-                className="flex-1 px-5 py-3.5 rounded-xl border-2 border-[#171e19]/25 bg-white/95 text-[#171e19] placeholder:text-[#171e19]/50 text-sm font-sans outline-none focus:border-[#171e19] transition-colors shadow-inner"
+                className="flex-1 px-4 py-3.5 rounded-none border-2 border-[#171e19] bg-white text-[#171e19] placeholder:text-[#171e19]/50 text-sm font-mono outline-none focus:bg-[#fffdf0] transition-colors shadow-[3px_3px_0_0_rgba(23,30,25,0.3)]"
               />
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#171e19] hover:bg-black disabled:opacity-70 text-white font-display text-base uppercase tracking-wider shadow-xl transition-all duration-300 hover:scale-105 shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-none border-2 border-[#171e19] bg-[#171e19] hover:bg-[#272727] disabled:opacity-70 text-[#ffe17c] font-pixel text-xs uppercase tracking-wider shadow-[4px_4px_0_0_rgba(23,30,25,0.45)] transition-transform hover:translate-x-0.5 hover:translate-y-0.5 shrink-0"
               >
                 {loading ? (
                   <>
@@ -139,7 +139,7 @@ export function FinalCTA() {
             </div>
 
             {error && (
-              <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-mono text-[#171e19] bg-white/85 px-4 py-2 rounded-xl border border-[#171e19]/20">
+              <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-mono text-[#171e19] bg-white px-4 py-2 rounded-none border-2 border-[#171e19]">
                 <span>{error}</span>
                 <a
                   href={buildGmailComposeUrl({
@@ -162,7 +162,7 @@ export function FinalCTA() {
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-mono text-[#171e19]/80">
+            <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-mono text-[#171e19]/85">
               <Link
                 href={`/contact${email ? `?email=${encodeURIComponent(email)}` : ""}`}
                 className="inline-flex items-center gap-1 font-bold hover:underline underline-offset-4"
@@ -174,10 +174,10 @@ export function FinalCTA() {
           </form>
         )}
 
-        <div className="pt-2 flex flex-wrap items-center justify-center gap-3 text-[11px] font-mono text-[#171e19]/80 font-bold uppercase">
-          <span>• CIT (9.24 CGPA)</span>
-          <span>• LeetCode Knight (2085)</span>
-          <span>• Amazon AWS s2n-tls</span>
+        <div className="pt-2 flex flex-wrap items-center justify-center gap-3 text-[11px] font-pixel text-[#171e19]/85 font-bold uppercase">
+          <span>[CIT 9.24 CGPA]</span>
+          <span>[LEETCODE KNIGHT 2085]</span>
+          <span>[AWS s2n-tls]</span>
         </div>
       </div>
     </motion.section>

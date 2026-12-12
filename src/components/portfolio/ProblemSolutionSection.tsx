@@ -46,18 +46,18 @@ export function ProblemSolutionSection() {
 
   return (
     <motion.section
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
-      className="w-full my-16 overflow-hidden rounded-3xl border border-[#171e19]/15 dark:border-[#b7c6c2]/15 shadow-2xl"
+      transition={{ duration: 0.4 }}
+      className="w-full my-16 overflow-hidden rounded-none border-2 border-[#171e19]/25 dark:border-[#b7c6c2]/25 shadow-[6px_6px_0_0_var(--pixel-shadow)]"
     >
       <div className="grid grid-cols-1 lg:grid-cols-2">
         {/* Left Half: Problem ("THE OLD WAY") */}
-        <div className="bg-[#171e19] text-white p-5 sm:p-10 lg:p-14 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
+        <div className="bg-[#171e19] text-white p-5 sm:p-10 lg:p-14 flex flex-col justify-between border-b-2 lg:border-b-0 lg:border-r-2 border-white/15">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-[10px] sm:text-xs font-mono uppercase tracking-wider sm:tracking-widest mb-4 sm:mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-red-500/10 border-2 border-red-500/30 text-red-400 text-[10px] font-pixel uppercase tracking-wider mb-4 sm:mb-6">
+              <span className="w-2 h-2 rounded-none bg-red-500" />
               <span>Inefficient Engineering</span>
             </div>
 
@@ -71,7 +71,7 @@ export function ProblemSolutionSection() {
             <div className="space-y-4 sm:space-y-5">
               {problems.map((item, idx) => (
                 <div key={idx} className="flex items-start gap-3 sm:gap-3.5">
-                  <div className="w-6 h-6 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-6 h-6 rounded-none bg-red-500/10 border border-red-500/30 flex items-center justify-center shrink-0 mt-0.5">
                     <X size={14} className="text-red-400" />
                   </div>
                   <div>
@@ -87,18 +87,16 @@ export function ProblemSolutionSection() {
             </div>
           </div>
 
-          <div className="pt-6 sm:pt-8 mt-6 sm:mt-8 border-t border-white/10 text-[10px] sm:text-[11px] font-mono text-[#b7c6c2]">
+          <div className="pt-6 sm:pt-8 mt-6 sm:mt-8 border-t-2 border-white/10 text-[10px] font-pixel text-[#b7c6c2]">
             COMMON PITFALLS OF UNOPTIMIZED RUNTIMES
           </div>
         </div>
 
         {/* Right Half: Solution ("THE SYSTEMS WAY") */}
         <div className="bg-[#272727] text-white p-5 sm:p-10 lg:p-14 flex flex-col justify-between border-2 border-[#ffe17c] relative">
-          <div className="absolute top-0 right-0 w-72 h-72 bg-[#ffe17c]/10 rounded-full blur-3xl pointer-events-none" />
-
           <div className="relative z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ffe17c]/20 border border-[#ffe17c]/40 text-[#ffe17c] text-[10px] sm:text-xs font-mono uppercase tracking-wider sm:tracking-widest mb-4 sm:mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ffe17c] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-[#ffe17c]/20 border-2 border-[#ffe17c]/50 text-[#ffe17c] text-[10px] font-pixel uppercase tracking-wider mb-4 sm:mb-6">
+              <span className="w-2 h-2 rounded-none bg-[#ffe17c] animate-pulse" />
               <span>Architected For Production</span>
             </div>
 
@@ -112,7 +110,7 @@ export function ProblemSolutionSection() {
             <div className="space-y-5">
               {solutions.map((item, idx) => (
                 <div key={idx} className="flex items-start gap-3.5">
-                  <div className="w-6 h-6 rounded-lg bg-[#ffe17c]/20 border border-[#ffe17c]/40 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-6 h-6 rounded-none bg-[#ffe17c]/20 border border-[#ffe17c]/50 flex items-center justify-center shrink-0 mt-0.5">
                     <CheckCircle2 size={14} className="text-[#ffe17c]" />
                   </div>
                   <div>
@@ -128,13 +126,13 @@ export function ProblemSolutionSection() {
             </div>
           </div>
 
-          <div className="pt-8 mt-8 border-t border-white/10 flex items-center justify-between relative z-10">
-            <span className="text-[11px] font-mono text-[#ffe17c]">
+          <div className="pt-8 mt-8 border-t-2 border-white/10 flex items-center justify-between relative z-10">
+            <span className="text-[10px] font-pixel text-[#ffe17c]">
               BUILT FOR LOW-LATENCY AUTONOMY
             </span>
             <Link
               href="/products"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#ffe17c] hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-pixel text-[#ffe17c] hover:underline"
             >
               <span>Explore Toolchains</span>
               <ArrowRight size={13} />

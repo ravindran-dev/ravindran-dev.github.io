@@ -180,21 +180,21 @@ export function ProductShowcase() {
 
   return (
     <motion.section
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
+      transition={{ duration: 0.4 }}
       className="space-y-8"
       aria-label="Flagship Product Showcase"
     >
       {/* SECTION HEADER & LIVE STATS */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#171e19]/15 dark:border-[#b7c6c2]/20 px-3 py-1 text-xs font-mono font-bold tracking-widest uppercase">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#ffe17c] animate-pulse" />
+          <div className="inline-flex items-center gap-2 rounded-none border-2 border-[#171e19]/25 dark:border-[#b7c6c2]/25 bg-white dark:bg-[#202a24] px-3 py-1 text-[10px] font-pixel font-bold tracking-widest uppercase shadow-[2px_2px_0_0_var(--pixel-shadow)]">
+            <span className="w-2 h-2 rounded-none bg-[#ffe17c] animate-pulse" />
             <span>INTERACTIVE RUNTIMES</span>
           </div>
-          <h2 className="mt-2 font-display text-4xl sm:text-5xl uppercase leading-[0.9] text-foreground">
+          <h2 className="mt-3 font-display text-4xl sm:text-5xl uppercase leading-[0.9] text-foreground">
             FLAGSHIP SOFTWARE SHOWCASE.
           </h2>
           <p className="mt-1 text-xs sm:text-sm text-muted max-w-xl font-sans">
@@ -205,7 +205,7 @@ export function ProductShowcase() {
         <div className="flex items-center gap-3">
           <Link
             href="/products"
-            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-muted hover:text-foreground"
+            className="inline-flex items-center gap-1.5 text-xs font-pixel uppercase tracking-wider text-muted hover:text-foreground"
           >
             <span>View All {allProducts.length} Releases</span>
             <ArrowRight size={13} />
@@ -214,15 +214,9 @@ export function ProductShowcase() {
       </div>
 
       {/* INTERACTIVE PRODUCT STAGE */}
-      <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-b from-card via-card to-surface-muted p-4 sm:p-8 lg:p-10 shadow-xl transition-all">
-        {/* Glow ambient circle */}
-        <div
-          className="absolute -top-32 -right-32 h-96 w-96 rounded-full blur-3xl opacity-25 pointer-events-none transition-all duration-700"
-          style={{ backgroundColor: activeProduct.accent }}
-        />
-
+      <div className="pixel-corners relative overflow-hidden rounded-none border-2 border-[#171e19]/25 dark:border-[#b7c6c2]/25 bg-card p-4 sm:p-8 lg:p-10 shadow-[6px_6px_0_0_var(--pixel-shadow)] transition-all">
         {/* TOP PRODUCT SELECTOR TABS */}
-        <div className="flex items-center gap-2 border-b border-border/60 pb-4 overflow-x-auto scrollbar-none">
+        <div className="flex items-center gap-2 border-b-2 border-border pb-4 overflow-x-auto scrollbar-none">
           {SHOWCASE_TABS.map((product) => {
             const isSelected = product.id === activeTabId;
             return (
@@ -234,16 +228,16 @@ export function ProductShowcase() {
                   setActiveCommandIdx(0);
                 }}
                 className={cn(
-                  "relative flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all shrink-0",
+                  "relative flex items-center gap-2.5 rounded-none px-4 py-2 text-xs font-pixel uppercase transition-all shrink-0 border-2",
                   isSelected
-                    ? "bg-surface-elevated text-foreground shadow-sm border border-border"
-                    : "text-muted hover:text-foreground hover:bg-surface-muted/60"
+                    ? "bg-surface-elevated text-foreground border-[#171e19] dark:border-[#ffe17c] shadow-[3px_3px_0_0_var(--pixel-shadow)]"
+                    : "border-transparent text-muted hover:text-foreground hover:bg-surface-muted/60"
                 )}
               >
                 <div
-                  className="h-6 w-6 rounded-lg flex items-center justify-center p-0.5 border overflow-hidden shrink-0"
+                  className="h-6 w-6 rounded-none flex items-center justify-center p-0.5 border overflow-hidden shrink-0"
                   style={{
-                    borderColor: isSelected ? `${product.accent}66` : "transparent",
+                    borderColor: isSelected ? `${product.accent}88` : "transparent",
                     backgroundColor: isSelected ? `${product.accent}20` : "transparent",
                   }}
                 >
@@ -251,8 +245,9 @@ export function ProductShowcase() {
                 </div>
                 <span>{product.name}</span>
                 <span
-                  className="text-[10px] font-mono px-1.5 py-0.5 rounded-full font-bold"
+                  className="text-[9px] font-mono px-1.5 py-0.5 rounded-none border font-bold"
                   style={{
+                    borderColor: isSelected ? `${product.accent}55` : "transparent",
                     backgroundColor: isSelected ? `${product.accent}20` : undefined,
                     color: isSelected ? product.accent : undefined,
                   }}
@@ -262,8 +257,8 @@ export function ProductShowcase() {
                 {isSelected && (
                   <motion.div
                     layoutId="product-showcase-tab-indicator"
-                    className="absolute -bottom-4 left-2 right-2 h-0.5 rounded-full bg-[#ffe17c]"
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    className="absolute -bottom-4 left-0 right-0 h-1 rounded-none bg-[#ffe17c]"
+                    transition={{ duration: 0.15 }}
                   />
                 )}
               </button>
@@ -275,17 +270,17 @@ export function ProductShowcase() {
         <AnimatePresence mode="wait">
           <motion.div
             key={activeProduct.id}
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
             className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
           >
             {/* Left Column: Product Info & Actions */}
             <div className="lg:col-span-6 space-y-5">
               <div>
                 <span
-                  className="text-[11px] font-mono font-bold tracking-wider uppercase text-[#171e19] dark:text-[#ffe17c]"
+                  className="text-[10px] font-pixel font-bold tracking-wider uppercase text-[#171e19] dark:text-[#ffe17c]"
                 >
                   {activeProduct.eyebrow}
                 </span>
@@ -305,7 +300,7 @@ export function ProductShowcase() {
                 {activeProduct.chips.map((chip) => (
                   <div
                     key={chip.label}
-                    className="rounded-xl border border-border/80 bg-surface-muted/50 p-2.5 transition-colors hover:border-border"
+                    className="rounded-none border-2 border-border bg-surface-muted/60 p-2.5 transition-colors hover:border-[#ffe17c]"
                   >
                     <span className="text-xs font-mono font-bold text-foreground">
                       {chip.label}
@@ -319,9 +314,9 @@ export function ProductShowcase() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href={`/${activeProduct.slug}`}
-                  className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs sm:text-sm font-bold bg-[#ffe17c] hover:bg-[#f5d45d] text-[#171e19] transition-all hover:scale-[1.02] shadow-sm"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-pixel uppercase font-bold pixel-btn-primary"
                 >
-                  <span>Explore Architecture &amp; Release</span>
+                  <span>Explore Release</span>
                   <ArrowRight size={14} />
                 </Link>
 
@@ -329,7 +324,7 @@ export function ProductShowcase() {
                   <a
                     href={activeProduct.download.url}
                     download
-                    className="inline-flex items-center gap-2 rounded-xl border border-[#171e19]/15 dark:border-border bg-white dark:bg-card hover:bg-[#f8f9fa] dark:hover:bg-surface-muted px-4 py-2.5 text-xs sm:text-sm font-semibold text-foreground transition-colors"
+                    className="inline-flex items-center gap-2 pixel-btn-secondary bg-white dark:bg-card hover:bg-[#f8f9fa] dark:hover:bg-surface-muted px-4 py-2.5 text-xs font-semibold text-foreground"
                   >
                     <Download size={14} className="text-[#ffe17c]" />
                     <span>{activeProduct.download.label}</span>
@@ -338,7 +333,7 @@ export function ProductShowcase() {
                 ) : (
                   <Link
                     href={`/${activeProduct.slug}`}
-                    className="inline-flex items-center gap-2 rounded-xl border border-[#171e19]/15 dark:border-border bg-white dark:bg-card hover:bg-[#f8f9fa] dark:hover:bg-surface-muted px-4 py-2.5 text-xs sm:text-sm font-semibold text-foreground transition-colors"
+                    className="inline-flex items-center gap-2 pixel-btn-secondary bg-white dark:bg-card hover:bg-[#f8f9fa] dark:hover:bg-surface-muted px-4 py-2.5 text-xs font-semibold text-foreground"
                   >
                     <Cpu size={14} className="text-[#ffe17c]" />
                     <span>{activeProduct.download.label}</span>
@@ -347,15 +342,15 @@ export function ProductShowcase() {
               </div>
             </div>
 
-            {/* Right Column: Interactive macOS Terminal Simulator */}
+            {/* Right Column: Interactive Pixel Terminal Simulator */}
             <div className="lg:col-span-6">
-              <div className="rounded-2xl border border-[#171e19]/15 dark:border-white/15 bg-[#f8f9fa] dark:bg-[#171e19] text-[#171e19] dark:text-zinc-100 shadow-xl dark:shadow-2xl overflow-hidden">
-                {/* macOS Window Title Bar */}
-                <div className="flex items-center justify-between border-b border-[#171e19]/10 dark:border-white/10 bg-white dark:bg-[#202a24] px-4 py-2.5">
+              <div className="rounded-none border-2 border-[#171e19]/25 dark:border-white/25 bg-[#f8f9fa] dark:bg-[#171e19] text-[#171e19] dark:text-zinc-100 shadow-[5px_5px_0_0_var(--pixel-shadow)] overflow-hidden">
+                {/* Pixel Window Title Bar */}
+                <div className="flex items-center justify-between border-b-2 border-[#171e19]/15 dark:border-white/15 bg-white dark:bg-[#202a24] px-4 py-2.5">
                   <div className="flex items-center gap-1.5">
-                    <span className="h-3 w-3 rounded-full bg-[#ff5f56]" />
-                    <span className="h-3 w-3 rounded-full bg-[#ffbd2e]" />
-                    <span className="h-3 w-3 rounded-full bg-[#27c93f]" />
+                    <span className="h-3 w-3 rounded-none bg-[#ff5f56] border border-black/30" />
+                    <span className="h-3 w-3 rounded-none bg-[#ffbd2e] border border-black/30" />
+                    <span className="h-3 w-3 rounded-none bg-[#27c93f] border border-black/30" />
                   </div>
                   <div className="flex items-center gap-1.5 font-mono text-[11px] text-muted">
                     <Terminal size={12} className="text-[#ffe17c]" />
@@ -364,7 +359,7 @@ export function ProductShowcase() {
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex items-center gap-1 rounded border border-[#171e19]/15 dark:border-white/10 bg-white dark:bg-white/5 px-2 py-0.5 text-[10px] font-mono text-foreground dark:text-zinc-300 hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                    className="inline-flex items-center gap-1 rounded-none border-2 border-[#171e19]/20 dark:border-white/20 bg-white dark:bg-white/5 px-2 py-0.5 text-[10px] font-pixel text-foreground dark:text-zinc-300 hover:border-[#ffe17c] transition-colors"
                   >
                     {copied ? (
                       <>
@@ -381,16 +376,16 @@ export function ProductShowcase() {
                 </div>
 
                 {/* Sub-Tabs for Terminal Command Types */}
-                <div className="flex items-center gap-1 border-b border-[#171e19]/10 dark:border-white/10 bg-[#f8f9fa] dark:bg-[#171e19] px-3 pt-2">
+                <div className="flex items-center gap-1 border-b-2 border-[#171e19]/15 dark:border-white/15 bg-[#f8f9fa] dark:bg-[#171e19] px-3 pt-2">
                   {activeProduct.commandTabs.map((tab, idx) => (
                     <button
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveCommandIdx(idx)}
                       className={cn(
-                        "rounded-t-md px-3 py-1.5 text-[11px] font-mono transition-colors",
+                        "rounded-none px-3 py-1.5 text-[11px] font-mono transition-colors",
                         activeCommandIdx === idx
-                          ? "bg-white dark:bg-[#202a24] text-[#171e19] dark:text-[#ffe17c] font-bold border-t border-x border-[#171e19]/10 dark:border-white/10"
+                          ? "bg-white dark:bg-[#202a24] text-[#171e19] dark:text-[#ffe17c] font-bold border-t-2 border-x-2 border-[#171e19]/20 dark:border-white/20"
                           : "text-muted hover:text-foreground"
                       )}
                     >
@@ -412,9 +407,9 @@ export function ProductShowcase() {
                     ))}
                   </pre>
 
-                  <div className="mt-4 pt-2 border-t border-[#171e19]/10 dark:border-zinc-800/60 flex items-center justify-between text-[10px] text-muted">
-                    <span className="flex items-center gap-1">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#ffe17c] animate-pulse" />
+                  <div className="mt-4 pt-2 border-t border-[#171e19]/15 dark:border-zinc-800/80 flex items-center justify-between text-[10px] text-muted">
+                    <span className="flex items-center gap-1.5">
+                      <span className="h-2 w-2 rounded-none bg-[#ffe17c] animate-pulse" />
                       Ready for execution
                     </span>
                     <span>Bash / Zsh / Fish compatible</span>
@@ -429,8 +424,8 @@ export function ProductShowcase() {
       {/* ANIMATED PRODUCT MARQUEE TICKER (ALL 8 PRODUCTS) */}
       <div className="pt-2">
         <div className="flex items-center justify-between mb-3 px-1 text-xs text-muted">
-          <span className="font-mono uppercase tracking-wider text-[11px] flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+          <span className="font-pixel uppercase tracking-wider text-[10px] flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-none bg-[#ffe17c]" />
             Live Software &amp; Toolchain Catalog
           </span>
           <span className="hidden sm:inline-block font-mono text-[11px]">
@@ -438,19 +433,19 @@ export function ProductShowcase() {
           </span>
         </div>
 
-        <Marquee speed="normal" pauseOnHover={true} className="py-1">
+        <Marquee speed="normal" pauseOnHover={true} className="py-1.5">
           {allProducts.map((p) => (
             <Link
               key={p.slug}
               href={`/${p.slug}`}
-              className="group relative w-72 shrink-0 rounded-2xl border border-border/70 bg-card p-3.5 shadow-xs transition-all hover:border-primary/50 hover:shadow-md mx-2 flex items-center justify-between"
+              className="group relative w-72 shrink-0 rounded-none border-2 border-border bg-card p-3.5 shadow-[3px_3px_0_0_var(--pixel-shadow)] transition-all hover:border-[#ffe17c] hover:-translate-x-0.5 hover:-translate-y-0.5 mx-2 flex items-center justify-between"
               style={{ "--product-accent": p.accent } as React.CSSProperties}
             >
               <div className="flex items-center gap-3">
                 <div
-                  className="h-10 w-10 shrink-0 rounded-xl border flex items-center justify-center p-2 shadow-2xs group-hover:scale-105 transition-transform"
+                  className="h-10 w-10 shrink-0 rounded-none border-2 flex items-center justify-center p-2 transition-transform"
                   style={{
-                    borderColor: `${p.accent}44`,
+                    borderColor: `${p.accent}66`,
                     backgroundColor: `${p.accent}15`,
                   }}
                 >
@@ -466,11 +461,11 @@ export function ProductShowcase() {
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-bold text-foreground group-hover:text-primary transition-colors">
+                    <span className="text-xs font-bold text-foreground group-hover:text-[#ffe17c] transition-colors">
                       {p.shortName}
                     </span>
                     {p.latestTag && (
-                      <span className="text-[10px] font-mono px-1 rounded bg-surface-muted border border-border/80 text-muted">
+                      <span className="text-[10px] font-mono px-1 rounded-none bg-surface-muted border border-border text-muted">
                         v{p.latestTag}
                       </span>
                     )}
@@ -481,7 +476,7 @@ export function ProductShowcase() {
 
               <ArrowUpRight
                 size={14}
-                className="text-muted group-hover:text-primary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0"
+                className="text-muted group-hover:text-[#ffe17c] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0"
               />
             </Link>
           ))}

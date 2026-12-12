@@ -109,19 +109,19 @@ export default function AchievementsPage() {
               type="button"
               onClick={() => setActiveTab(cat)}
               className={cn(
-                "px-4 py-2 rounded-full text-xs font-semibold transition-all shrink-0 select-none flex items-center gap-1.5",
+                "px-4 py-2 rounded-none text-[11px] font-pixel uppercase transition-all shrink-0 select-none flex items-center gap-1.5 border-2",
                 isSelected
-                  ? "bg-[#ffe17c] text-[#171e19] shadow-xs font-bold"
-                  : "bg-surface-muted border border-border/80 text-muted hover:text-foreground hover:bg-surface"
+                  ? "bg-[#ffe17c] text-[#171e19] border-[#171e19] shadow-[3px_3px_0_0_var(--pixel-shadow)] font-bold"
+                  : "bg-surface-muted border-border text-muted hover:text-foreground hover:border-[#ffe17c]"
               )}
             >
               <span>{cat === "Hackathon" ? "Hackathons" : cat}</span>
               <span
                 className={cn(
-                  "text-[10px] px-1.5 py-0.2 rounded-full font-mono",
+                  "text-[10px] px-1.5 py-0.2 rounded-none font-mono border",
                   isSelected
-                    ? "bg-[#171e19]/15 text-[#171e19] font-bold"
-                    : "bg-surface border border-border/60 text-muted"
+                    ? "bg-[#171e19]/15 border-[#171e19]/25 text-[#171e19] font-bold"
+                    : "bg-surface border-border text-muted"
                 )}
               >
                 {count}
@@ -173,7 +173,7 @@ export default function AchievementsPage() {
                       </div>
 
                       {item.badgeText && (
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full font-bold border bg-[#ffe17c]/15 text-[#171e19] dark:text-[#ffe17c] border-[#ffe17c]/30">
+                        <span className="text-[9px] font-pixel px-2 py-0.5 rounded-none font-bold border-2 bg-[#ffe17c]/15 text-[#171e19] dark:text-[#ffe17c] border-[#ffe17c]/40">
                           {item.badgeText}
                         </span>
                       )}
@@ -231,7 +231,7 @@ export default function AchievementsPage() {
         </Link>
         <Link
           href="/contact"
-          className="inline-flex items-center gap-1.5 text-sm font-bold text-[#171e19] bg-[#ffe17c] hover:bg-[#f5d45d] px-4 py-2 rounded-xl shadow-xs transition-all hover:scale-105"
+          className="inline-flex items-center gap-1.5 text-xs font-pixel uppercase font-bold px-4 py-2 pixel-btn-primary"
         >
           <span>Get in Touch</span>
           <ArrowRight className="w-4 h-4" />

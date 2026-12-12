@@ -57,14 +57,14 @@ export default function ProductsPage() {
 
       {/* Hero Showcase Header */}
       <div className="mt-8 max-w-4xl space-y-4">
-        <div className="inline-flex items-center gap-2.5 rounded-full border border-[#171e19]/15 dark:border-[#b7c6c2]/20 bg-white/80 dark:bg-[#171e19]/80 px-3.5 py-1 text-xs font-mono font-bold uppercase tracking-widest text-foreground shadow-2xs">
-          <span className="w-2 h-2 rounded-full bg-[#ffe17c] animate-pulse" />
+        <div className="inline-flex items-center gap-2.5 rounded-none border-2 border-[#171e19]/25 dark:border-[#b7c6c2]/25 bg-white dark:bg-[#171e19] px-3.5 py-1 text-[10px] font-pixel font-bold uppercase tracking-widest text-foreground shadow-[3px_3px_0_0_var(--pixel-shadow)]">
+          <span className="w-2 h-2 rounded-none bg-[#ffe17c] animate-pulse" />
           <span>OFFICIAL RELEASE CATALOG &amp; TOOLCHAINS</span>
         </div>
         <h1 className="font-display text-5xl sm:text-7xl lg:text-8xl uppercase text-foreground leading-[0.9] tracking-tight">
           SYSTEMS, RUNTIMES &amp;{" "}
           <span className="relative inline-block px-3 sm:px-4 mx-1">
-            <span className="absolute inset-0 bg-[#ffe17c] -rotate-1 rounded-sm -z-10 shadow-xs" />
+            <span className="absolute inset-0 bg-[#ffe17c] border-2 border-[#171e19] shadow-[4px_4px_0_0_#171e19] dark:shadow-[4px_4px_0_0_#0a0e0b] -z-10" />
             <span className="text-[#171e19]">TOOLCHAINS.</span>
           </span>
         </h1>
@@ -75,7 +75,7 @@ export default function ProductsPage() {
 
       {/* Engineering Highlights Strip */}
       <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-4">
-        <div className="rounded-2xl border border-[#171e19]/15 dark:border-[#b7c6c2]/15 bg-card p-5 transition-all hover:border-[#ffe17c]">
+        <div className="rounded-none border-2 border-[#171e19]/20 dark:border-[#b7c6c2]/20 bg-card p-5 shadow-[4px_4px_0_0_var(--pixel-shadow)] transition-all hover:border-[#ffe17c]">
           <div className="flex items-center gap-2 text-[#ffe17c]">
             <Layers size={18} />
             <span className="text-2xl font-display uppercase tracking-normal text-foreground">{allProducts.length}</span>
@@ -84,7 +84,7 @@ export default function ProductsPage() {
           <p className="text-[11px] text-muted">Active repositories &amp; toolchains</p>
         </div>
 
-        <div className="rounded-2xl border border-[#171e19]/15 dark:border-[#b7c6c2]/15 bg-card p-5 transition-all hover:border-[#ffe17c]">
+        <div className="rounded-none border-2 border-[#171e19]/20 dark:border-[#b7c6c2]/20 bg-card p-5 shadow-[4px_4px_0_0_var(--pixel-shadow)] transition-all hover:border-[#ffe17c]">
           <div className="flex items-center gap-2 text-[#ffe17c]">
             <HardDrive size={18} />
             <span className="text-2xl font-display uppercase tracking-normal text-foreground">Linux &amp; OS</span>
@@ -93,7 +93,7 @@ export default function ProductsPage() {
           <p className="text-[11px] text-muted">Wayland, evdev &amp; eBPF sandboxing</p>
         </div>
 
-        <div className="rounded-2xl border border-[#171e19]/15 dark:border-[#b7c6c2]/15 bg-card p-5 transition-all hover:border-[#ffe17c]">
+        <div className="rounded-none border-2 border-[#171e19]/20 dark:border-[#b7c6c2]/20 bg-card p-5 shadow-[4px_4px_0_0_var(--pixel-shadow)] transition-all hover:border-[#ffe17c]">
           <div className="flex items-center gap-2 text-[#ffe17c]">
             <Terminal size={18} />
             <span className="text-2xl font-display uppercase tracking-normal text-foreground">SDKs &amp; APIs</span>
@@ -102,7 +102,7 @@ export default function ProductsPage() {
           <p className="text-[11px] text-muted">Native C11, Rust &amp; Python SDKs</p>
         </div>
 
-        <div className="rounded-2xl border border-[#171e19]/15 dark:border-[#b7c6c2]/15 bg-card p-5 transition-all hover:border-[#ffe17c]">
+        <div className="rounded-none border-2 border-[#171e19]/20 dark:border-[#b7c6c2]/20 bg-card p-5 shadow-[4px_4px_0_0_var(--pixel-shadow)] transition-all hover:border-[#ffe17c]">
           <div className="flex items-center gap-2 text-[#ffe17c]">
             <ShieldCheck size={18} />
             <span className="text-2xl font-display uppercase tracking-normal text-foreground">100%</span>
@@ -125,10 +125,10 @@ export default function ProductsPage() {
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`rounded-xl px-4 py-2 text-xs font-semibold transition-all ${
+              className={`rounded-none px-4 py-2 text-[11px] font-pixel uppercase transition-all border-2 ${
                 selectedCategory === cat
-                  ? "bg-[#ffe17c] text-[#171e19] shadow-xs"
-                  : "bg-surface-muted text-muted hover:text-foreground hover:bg-black/5 dark:hover:bg-white/5 border border-border/70"
+                  ? "bg-[#ffe17c] text-[#171e19] border-[#171e19] shadow-[3px_3px_0_0_var(--pixel-shadow)] font-bold"
+                  : "bg-surface-muted text-muted hover:text-foreground border-border hover:border-[#ffe17c]"
               }`}
             >
               {cat}

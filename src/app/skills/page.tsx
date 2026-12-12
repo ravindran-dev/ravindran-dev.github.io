@@ -90,10 +90,10 @@ export default function SkillsPage() {
 
       {/* High-Level Capabilities Matrix Banner */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-        <div className="p-4 rounded-2xl border border-[#171e19]/15 dark:border-[#b7c6c2]/15 bg-card space-y-1 transition-all hover:border-[#ffe17c]">
+        <div className="p-4 rounded-none border-2 border-[#171e19]/20 dark:border-[#b7c6c2]/20 bg-card shadow-[4px_4px_0_0_var(--pixel-shadow)] space-y-1 transition-all hover:border-[#ffe17c]">
           <div className="flex items-center justify-between text-[#ffe17c]">
             <Code2 className="w-4 h-4" />
-            <span className="text-[10px] font-mono uppercase font-bold tracking-wider">
+            <span className="text-[9px] font-pixel uppercase font-bold tracking-wider">
               Languages
             </span>
           </div>
@@ -103,10 +103,10 @@ export default function SkillsPage() {
           <p className="text-[11px] text-muted">C, C++, Rust, Python, TS</p>
         </div>
 
-        <div className="p-4 rounded-2xl border border-[#171e19]/15 dark:border-[#b7c6c2]/15 bg-card space-y-1 transition-all hover:border-[#ffe17c]">
+        <div className="p-4 rounded-none border-2 border-[#171e19]/20 dark:border-[#b7c6c2]/20 bg-card shadow-[4px_4px_0_0_var(--pixel-shadow)] space-y-1 transition-all hover:border-[#ffe17c]">
           <div className="flex items-center justify-between text-[#ffe17c]">
             <Cpu className="w-4 h-4" />
-            <span className="text-[10px] font-mono uppercase font-bold tracking-wider">
+            <span className="text-[9px] font-pixel uppercase font-bold tracking-wider">
               AI / Inference
             </span>
           </div>
@@ -116,10 +116,10 @@ export default function SkillsPage() {
           <p className="text-[11px] text-muted">Sub-1 GFLOP &amp; INT8 Edge</p>
         </div>
 
-        <div className="p-4 rounded-2xl border border-[#171e19]/15 dark:border-[#b7c6c2]/15 bg-card space-y-1 transition-all hover:border-[#ffe17c]">
+        <div className="p-4 rounded-none border-2 border-[#171e19]/20 dark:border-[#b7c6c2]/20 bg-card shadow-[4px_4px_0_0_var(--pixel-shadow)] space-y-1 transition-all hover:border-[#ffe17c]">
           <div className="flex items-center justify-between text-[#ffe17c]">
             <Server className="w-4 h-4" />
-            <span className="text-[10px] font-mono uppercase font-bold tracking-wider">
+            <span className="text-[9px] font-pixel uppercase font-bold tracking-wider">
               Kernel &amp; Systems
             </span>
           </div>
@@ -129,10 +129,10 @@ export default function SkillsPage() {
           <p className="text-[11px] text-muted">Syscall monitoring &amp; MQTT</p>
         </div>
 
-        <div className="p-4 rounded-2xl border border-[#171e19]/15 dark:border-[#b7c6c2]/15 bg-card space-y-1 transition-all hover:border-[#ffe17c]">
+        <div className="p-4 rounded-none border-2 border-[#171e19]/20 dark:border-[#b7c6c2]/20 bg-card shadow-[4px_4px_0_0_var(--pixel-shadow)] space-y-1 transition-all hover:border-[#ffe17c]">
           <div className="flex items-center justify-between text-[#ffe17c]">
             <Binary className="w-4 h-4" />
-            <span className="text-[10px] font-mono uppercase font-bold tracking-wider">
+            <span className="text-[9px] font-pixel uppercase font-bold tracking-wider">
               Competencies
             </span>
           </div>
@@ -148,16 +148,16 @@ export default function SkillsPage() {
         <ProductSpotlightBanner variant="compact" targetProductSlug="keynix" />
       </div>
 
-      {/* Interactive Domain Filter Pill Bar */}
+      {/* Interactive Domain Filter Bar */}
       <div className="flex items-center justify-start gap-1.5 sm:gap-2 overflow-x-auto pb-2 scrollbar-none">
         <button
           type="button"
           onClick={() => setSelectedCategory("All")}
           className={cn(
-            "px-4 py-2 rounded-full text-xs font-semibold transition-all shrink-0 select-none",
+            "px-4 py-2 rounded-none text-[11px] font-pixel uppercase transition-all shrink-0 select-none border-2",
             selectedCategory === "All"
-              ? "bg-[#ffe17c] text-[#171e19] shadow-xs font-bold"
-              : "bg-surface-muted border border-border/80 text-muted hover:text-foreground hover:bg-surface"
+              ? "bg-[#ffe17c] text-[#171e19] border-[#171e19] shadow-[3px_3px_0_0_var(--pixel-shadow)] font-bold"
+              : "bg-surface-muted border-border text-muted hover:text-foreground hover:border-[#ffe17c]"
           )}
         >
           All Domains ({totalSkillsCount})
@@ -171,19 +171,19 @@ export default function SkillsPage() {
               type="button"
               onClick={() => setSelectedCategory(cat.category)}
               className={cn(
-                "px-3.5 py-2 rounded-full text-xs font-semibold transition-all shrink-0 select-none flex items-center gap-1.5",
+                "px-3.5 py-2 rounded-none text-[11px] font-pixel uppercase transition-all shrink-0 select-none flex items-center gap-1.5 border-2",
                 isSelected
-                  ? "bg-[#ffe17c] text-[#171e19] shadow-xs font-bold"
-                  : "bg-surface-muted border border-border/80 text-muted hover:text-foreground hover:bg-surface"
+                  ? "bg-[#ffe17c] text-[#171e19] border-[#171e19] shadow-[3px_3px_0_0_var(--pixel-shadow)] font-bold"
+                  : "bg-surface-muted border-border text-muted hover:text-foreground hover:border-[#ffe17c]"
               )}
             >
               <span>{cat.category}</span>
               <span
                 className={cn(
-                  "text-[10px] px-1.5 py-0.2 rounded-full",
+                  "text-[10px] px-1.5 py-0.2 rounded-none border",
                   isSelected
-                    ? "bg-[#171e19]/15 text-[#171e19] font-mono font-bold"
-                    : "bg-surface border border-border/60 text-muted font-mono"
+                    ? "bg-[#171e19]/15 border-[#171e19]/25 text-[#171e19] font-mono font-bold"
+                    : "bg-surface border-border text-muted font-mono"
                 )}
               >
                 {cat.skills.length}
@@ -248,7 +248,7 @@ export default function SkillsPage() {
 
                       <span
                         className={cn(
-                          "text-[11px] font-mono px-2 py-0.5 rounded-full border shrink-0",
+                          "text-[10px] font-pixel px-2 py-0.5 rounded-none border-2 shrink-0",
                           meta.badgeColor
                         )}
                       >
@@ -261,13 +261,13 @@ export default function SkillsPage() {
                       {category.skills.map((skill) => (
                         <div
                           key={skill.name}
-                          className="p-3 rounded-xl bg-surface-muted/50 hover:bg-surface-muted border border-border/70 hover:border-border transition-all flex flex-col justify-between gap-1.5 group/chip"
+                          className="p-3 rounded-none bg-surface-muted/50 hover:bg-surface-muted border-2 border-border/70 hover:border-[#ffe17c] transition-all flex flex-col justify-between gap-1.5 group/chip"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span className="font-semibold text-sm text-foreground tracking-tight">
                               {skill.name}
                             </span>
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                            <span className="w-2 h-2 rounded-none bg-[#ffe17c] shrink-0" />
                           </div>
 
                           {skill.highlight && (
@@ -379,7 +379,7 @@ export default function SkillsPage() {
         </Link>
         <Link
           href="/achievements"
-          className="inline-flex items-center gap-1.5 text-sm font-bold text-[#171e19] bg-[#ffe17c] hover:bg-[#f5d45d] px-4 py-2 rounded-xl shadow-xs transition-all hover:scale-105"
+          className="inline-flex items-center gap-1.5 text-xs font-pixel uppercase font-bold px-4 py-2 pixel-btn-primary"
         >
           <span>View Achievements &amp; Contests</span>
           <ArrowRight className="w-4 h-4" />

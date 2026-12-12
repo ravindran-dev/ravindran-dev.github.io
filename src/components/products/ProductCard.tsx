@@ -47,7 +47,7 @@ export function ProductCard({ product }: { product: Product }) {
             </div>
           </div>
           <span className="product-status flex items-center gap-1.5 shrink-0">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#ffe17c] animate-pulse" />
+            <span className="h-2 w-2 rounded-none bg-[#ffe17c] animate-pulse" />
             {product.status}
           </span>
         </div>
@@ -81,28 +81,28 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
 
       {/* Bottom action footer */}
-      <div className="mt-6 flex items-center justify-between border-t border-border/70 pt-3.5">
+      <div className="mt-6 flex items-center justify-between border-t-2 border-border/70 pt-3.5">
         <Link
           href={`/${product.slug}`}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground transition-colors hover:text-primary"
+          className="inline-flex items-center gap-1.5 text-[11px] font-pixel uppercase text-foreground transition-colors hover:text-[#ffe17c]"
         >
           Explore Release <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </Link>
         {product.splitDownload ? (
           <Link
             href={`/${product.slug}#downloads`}
-            className="inline-flex items-center gap-1.5 rounded-md bg-surface-muted px-2.5 py-1 text-xs font-medium text-foreground border border-border/80 transition-colors hover:bg-primary/10 hover:border-primary/40 hover:text-primary"
+            className="inline-flex items-center gap-1.5 rounded-none bg-surface-muted px-2.5 py-1 text-xs font-mono font-medium text-foreground border-2 border-border transition-colors hover:border-[#ffe17c] hover:text-[#ffe17c]"
           >
-            <ArrowDownToLine size={13} className="text-primary" />
+            <ArrowDownToLine size={13} className="text-[#ffe17c]" />
             <span>ISO</span>
           </Link>
         ) : hasDownloads && primaryDownload ? (
           <a
             href={primaryDownload.url}
-            className="inline-flex items-center gap-1.5 rounded-md bg-surface-muted px-2.5 py-1 text-xs font-medium text-foreground border border-border/80 transition-colors hover:bg-primary/10 hover:border-primary/40 hover:text-primary"
+            className="inline-flex items-center gap-1.5 rounded-none bg-surface-muted px-2.5 py-1 text-xs font-mono font-medium text-foreground border-2 border-border transition-colors hover:border-[#ffe17c] hover:text-[#ffe17c]"
             aria-label={`Download ${product.name} ${primaryDownload.format}`}
           >
-            <ArrowDownToLine size={13} className="text-primary" />
+            <ArrowDownToLine size={13} className="text-[#ffe17c]" />
             <span>{primaryDownload.format}</span>
             <span className="text-[10px] text-muted">
               ({(primaryDownload.size / (1024 * 1024)).toFixed(0)}MB)

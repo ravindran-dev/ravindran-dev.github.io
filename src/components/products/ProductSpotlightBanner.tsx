@@ -94,22 +94,19 @@ export function ProductSpotlightBanner({
 
   const FallbackIcon = productData.fallbackIcon;
 
-  // COMPACT VARIANT: Balanced, modern 3-section card that fills the width naturally
+  // COMPACT VARIANT: Pixel-themed 3-section card
   if (variant === "compact") {
     return (
       <div
         className={cn(
-          "relative overflow-hidden rounded-2xl border border-[#171e19]/15 dark:border-[#b7c6c2]/20 bg-white dark:bg-[#171e19] p-5 sm:p-6 backdrop-blur-md shadow-md transition-all hover:shadow-lg",
+          "pixel-corners relative overflow-hidden rounded-none border-2 border-[#171e19]/25 dark:border-[#b7c6c2]/25 bg-white dark:bg-[#171e19] p-5 sm:p-6 shadow-[4px_4px_0_0_var(--pixel-shadow)] transition-all",
           className
         )}
       >
-        {/* Subtle Ambient Radial Glow */}
-        <div className="absolute -top-16 -right-16 h-48 w-48 rounded-full blur-3xl opacity-15 pointer-events-none bg-[#ffe17c]" />
-
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           {/* Section 1: Product Identity & Badges */}
           <div className="flex items-start gap-4 max-w-xl">
-            <div className="h-12 w-12 shrink-0 rounded-xl border border-[#171e19]/15 dark:border-[#b7c6c2]/20 bg-[#f8f9fa] dark:bg-[#272727] flex items-center justify-center p-2 shadow-inner transition-transform group-hover:scale-105">
+            <div className="h-12 w-12 shrink-0 rounded-none border-2 border-[#171e19]/25 dark:border-[#b7c6c2]/25 bg-[#f8f9fa] dark:bg-[#272727] flex items-center justify-center p-2">
               {!imgError ? (
                 <Image
                   src={productData.icon}
@@ -127,8 +124,8 @@ export function ProductSpotlightBanner({
 
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#171e19]/15 dark:border-[#ffe17c]/40 bg-[#ffe17c]/15 px-2.5 py-0.5 text-[10px] font-mono font-bold tracking-wide text-[#171e19] dark:text-[#ffe17c]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#ffe17c] animate-pulse" />
+                <span className="inline-flex items-center gap-1.5 rounded-none border-2 border-[#171e19]/20 dark:border-[#ffe17c]/50 bg-[#ffe17c]/15 px-2.5 py-0.5 text-[9px] font-pixel font-bold tracking-wide text-[#171e19] dark:text-[#ffe17c]">
+                  <span className="h-1.5 w-1.5 rounded-none bg-[#ffe17c] animate-pulse" />
                   {productData.badge}
                 </span>
                 <span className="text-[11px] font-mono text-muted hidden sm:inline">
@@ -148,9 +145,9 @@ export function ProductSpotlightBanner({
                 {productData.specs.map((spec) => (
                   <span
                     key={spec}
-                    className="inline-flex items-center gap-1 rounded-md border border-[#171e19]/10 dark:border-white/10 bg-[#f8f9fa] dark:bg-white/5 px-2 py-0.5 text-[10px] font-mono text-foreground dark:text-zinc-100 font-medium"
+                    className="inline-flex items-center gap-1 rounded-none border border-[#171e19]/20 dark:border-white/20 bg-[#f8f9fa] dark:bg-white/5 px-2 py-0.5 text-[10px] font-mono text-foreground dark:text-zinc-100 font-medium"
                   >
-                    <span className="w-1 h-1 rounded-full bg-[#ffe17c]" />
+                    <span className="w-1.5 h-1.5 rounded-none bg-[#ffe17c]" />
                     {spec}
                   </span>
                 ))}
@@ -176,7 +173,7 @@ export function ProductSpotlightBanner({
             </div>
             <div
               onClick={handleCopy}
-              className="cursor-pointer group rounded-lg border border-[#171e19]/10 dark:border-border/80 bg-[#f8f9fa] dark:bg-surface-muted/90 p-2.5 font-mono text-[11px] text-[#171e19] dark:text-white truncate transition-colors hover:border-[#ffe17c]"
+              className="cursor-pointer group rounded-none border-2 border-[#171e19]/20 dark:border-border bg-[#f8f9fa] dark:bg-surface-muted/90 p-2.5 font-mono text-[11px] text-[#171e19] dark:text-white truncate transition-colors hover:border-[#ffe17c]"
               title="Click to copy command"
             >
               <span className="text-muted mr-1.5 select-none">$</span>
@@ -190,7 +187,7 @@ export function ProductSpotlightBanner({
               <a
                 href={productData.downloadUrl}
                 download
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#171e19]/15 dark:border-border bg-white dark:bg-surface hover:bg-[#f8f9fa] dark:hover:bg-surface-muted px-3.5 py-2 text-xs font-semibold text-foreground transition-colors shadow-2xs"
+                className="inline-flex items-center gap-1.5 pixel-btn-secondary bg-white dark:bg-surface hover:bg-[#f8f9fa] dark:hover:bg-surface-muted px-3.5 py-2 text-xs font-semibold text-foreground"
               >
                 <Download size={13} className="text-[#ffe17c]" />
                 <span>SDK ({productData.downloadSize})</span>
@@ -198,7 +195,7 @@ export function ProductSpotlightBanner({
             ) : (
               <Link
                 href={`/${productData.slug}#architecture`}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#171e19]/15 dark:border-border bg-white dark:bg-surface hover:bg-[#f8f9fa] dark:hover:bg-surface-muted px-3.5 py-2 text-xs font-semibold text-foreground transition-colors shadow-2xs"
+                className="inline-flex items-center gap-1.5 pixel-btn-secondary bg-white dark:bg-surface hover:bg-[#f8f9fa] dark:hover:bg-surface-muted px-3.5 py-2 text-xs font-semibold text-foreground"
               >
                 <Cpu size={13} className="text-[#ffe17c]" />
                 <span>Specs &amp; Flow</span>
@@ -207,7 +204,7 @@ export function ProductSpotlightBanner({
 
             <Link
               href={`/${productData.slug}`}
-              className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold bg-[#ffe17c] hover:bg-[#f5d45d] text-[#171e19] transition-all hover:scale-[1.02] shadow-sm"
+              className="inline-flex items-center gap-2 px-4 py-2 text-[11px] font-pixel uppercase font-bold pixel-btn-primary"
             >
               <span>Explore Release</span>
               <ArrowRight size={13} />
@@ -218,23 +215,19 @@ export function ProductSpotlightBanner({
     );
   }
 
-  // HERO VARIANT: High-impact announcement card with full terminal preview
+  // HERO VARIANT: Pixel-themed announcement card with full terminal preview
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[#171e19]/15 dark:border-[#ffe17c]/30 bg-white dark:bg-[#171e19] text-foreground p-6 sm:p-8 lg:p-10 shadow-xl dark:shadow-2xl transition-all",
+        "pixel-corners relative overflow-hidden rounded-none border-2 border-[#171e19]/25 dark:border-[#ffe17c]/40 bg-white dark:bg-[#171e19] text-foreground p-6 sm:p-8 lg:p-10 shadow-[6px_6px_0_0_var(--pixel-shadow)] transition-all",
         className
       )}
     >
-      {/* Background Decorative Glow Mesh */}
-      <div className="absolute -top-24 -right-24 h-80 w-80 rounded-full blur-3xl opacity-15 pointer-events-none bg-[#ffe17c]" />
-      <div className="absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-[#b7c6c2]/10 blur-3xl pointer-events-none" />
-
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         {/* Left Info Column */}
         <div className="lg:col-span-7 space-y-4">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#171e19]/15 dark:border-[#ffe17c]/40 bg-[#ffe17c]/15 px-3 py-1 text-xs font-mono font-bold tracking-wide text-[#171e19] dark:text-[#ffe17c] shadow-xs">
+            <span className="inline-flex items-center gap-1.5 rounded-none border-2 border-[#171e19]/25 dark:border-[#ffe17c]/50 bg-[#ffe17c]/15 px-3 py-1 text-[10px] font-pixel font-bold tracking-wide text-[#171e19] dark:text-[#ffe17c]">
               <Sparkles size={12} className="text-[#ffe17c]" />
               {productData.badge}
             </span>
@@ -244,7 +237,7 @@ export function ProductSpotlightBanner({
           </div>
 
           <div className="flex items-center gap-3.5 pt-1">
-            <div className="h-12 w-12 rounded-2xl border border-[#171e19]/15 dark:border-[#b7c6c2]/20 bg-[#f8f9fa] dark:bg-[#272727] flex items-center justify-center p-2.5 shrink-0 shadow-inner">
+            <div className="h-12 w-12 rounded-none border-2 border-[#171e19]/25 dark:border-[#b7c6c2]/25 bg-[#f8f9fa] dark:bg-[#272727] flex items-center justify-center p-2.5 shrink-0">
               {!imgError ? (
                 <Image
                   src={productData.icon}
@@ -278,7 +271,7 @@ export function ProductSpotlightBanner({
             {productData.specs.map((spec) => (
               <span
                 key={spec}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#171e19]/10 dark:border-white/10 bg-[#f8f9fa] dark:bg-white/5 px-2.5 py-1 text-[11px] font-mono text-foreground dark:text-zinc-100 font-medium"
+                className="inline-flex items-center gap-1.5 rounded-none border border-[#171e19]/20 dark:border-white/20 bg-[#f8f9fa] dark:bg-white/5 px-2.5 py-1 text-[11px] font-mono text-foreground dark:text-zinc-100 font-medium"
               >
                 <Check size={11} className="text-[#ffe17c]" />
                 {spec}
@@ -290,9 +283,9 @@ export function ProductSpotlightBanner({
           <div className="flex flex-wrap items-center gap-3 pt-3">
             <Link
               href={`/${productData.slug}`}
-              className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs sm:text-sm font-bold bg-[#ffe17c] hover:bg-[#f5d45d] text-[#171e19] transition-all hover:scale-[1.02] shadow-md"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-pixel uppercase font-bold pixel-btn-primary"
             >
-              <span>Explore Documentation &amp; Architecture</span>
+              <span>Explore Docs &amp; Specs</span>
               <ArrowRight size={15} />
             </Link>
 
@@ -300,7 +293,7 @@ export function ProductSpotlightBanner({
               <a
                 href={productData.downloadUrl}
                 download
-                className="inline-flex items-center gap-2 rounded-xl border border-[#171e19]/15 dark:border-white/20 bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 px-4 py-2.5 text-xs sm:text-sm font-semibold text-foreground dark:text-white transition-colors"
+                className="inline-flex items-center gap-2 pixel-btn-secondary bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 px-4 py-2.5 text-xs font-semibold text-foreground dark:text-white"
               >
                 <Download size={15} />
                 <span>{productData.downloadLabel}</span>
@@ -312,8 +305,8 @@ export function ProductSpotlightBanner({
 
         {/* Right Terminal Command Card */}
         <div className="lg:col-span-5">
-          <div className="rounded-2xl border border-[#171e19]/15 dark:border-white/15 bg-[#f8f9fa] dark:bg-black/60 backdrop-blur-xl p-5 shadow-lg dark:shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#171e19]/10 dark:border-white/10 pb-3 text-xs">
+          <div className="rounded-none border-2 border-[#171e19]/25 dark:border-white/25 bg-[#f8f9fa] dark:bg-[#202a24] p-5 shadow-[4px_4px_0_0_var(--pixel-shadow)]">
+            <div className="flex items-center justify-between border-b-2 border-[#171e19]/15 dark:border-white/15 pb-3 text-xs">
               <div className="flex items-center gap-2 font-mono text-muted">
                 <Terminal size={14} className="text-[#ffe17c]" />
                 <span>quick_launch</span>
@@ -321,7 +314,7 @@ export function ProductSpotlightBanner({
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[#171e19]/15 dark:border-white/10 bg-white dark:bg-white/5 px-2.5 py-1 text-[11px] font-mono text-foreground dark:text-zinc-300 hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-none border-2 border-[#171e19]/20 dark:border-white/20 bg-white dark:bg-white/5 px-2.5 py-1 text-[10px] font-pixel text-foreground dark:text-zinc-300 hover:border-[#ffe17c] transition-colors"
                 title="Copy command to clipboard"
               >
                 {copied ? (
@@ -338,14 +331,14 @@ export function ProductSpotlightBanner({
               </button>
             </div>
 
-            <div className="mt-3.5 rounded-lg bg-white dark:bg-[#202a24] p-3 font-mono text-[11px] sm:text-xs text-[#171e19] dark:text-white leading-relaxed overflow-x-auto border border-[#171e19]/10 dark:border-white/5">
+            <div className="mt-3.5 rounded-none bg-white dark:bg-[#171e19] p-3 font-mono text-[11px] sm:text-xs text-[#171e19] dark:text-white leading-relaxed overflow-x-auto border-2 border-[#171e19]/15 dark:border-white/15">
               <span className="text-muted mr-1.5 select-none">$ </span>
               {productData.command}
             </div>
 
             <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-muted pt-1">
               <span className="flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#ffe17c]" />
+                <span className="h-2 w-2 rounded-none bg-[#ffe17c]" />
                 Verified &amp; Signed SHA-256
               </span>
               <Link

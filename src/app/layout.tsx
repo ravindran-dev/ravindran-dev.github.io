@@ -61,7 +61,7 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/logo.png" sizes="any" />
       </head>
-      <body className="min-h-screen flex flex-col selection:bg-primary selection:text-white bg-background text-foreground antialiased">
+      <body className="min-h-screen flex flex-col selection:bg-[#ffe17c] selection:text-[#171e19] bg-background text-foreground">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

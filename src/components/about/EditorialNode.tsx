@@ -64,21 +64,21 @@ export function EditorialNode({
               }
         }
         className={cn(
-          "relative rounded-2xl border border-[#171e19]/15 dark:border-[#b7c6c2]/15",
-          "bg-white/90 dark:bg-[#202a24]/80 backdrop-blur-md",
-          "p-3.5 sm:p-5 transition-all duration-300",
-          "hover:border-[#171e19]/35 dark:hover:border-[#ffe17c]/50",
-          "shadow-[0_8px_26px_rgba(23,30,25,0.06)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.28)]",
-          "hover:shadow-[0_14px_36px_rgba(23,30,25,0.1)] dark:hover:shadow-[0_16px_44px_rgba(0,0,0,0.45)]",
+          "relative rounded-none border-2 border-[#171e19]/25 dark:border-[#b7c6c2]/25",
+          "bg-white dark:bg-[#202a24]",
+          "p-3.5 sm:p-5 transition-all duration-150",
+          "hover:border-[#ffe17c]",
+          "shadow-[4px_4px_0_0_var(--pixel-shadow)]",
+          "hover:shadow-[6px_6px_0_0_var(--pixel-shadow)]",
           align === "right" ? "lg:text-right" : "text-left"
         )}
       >
         {/* Top Accent Hairline on Hover */}
         <div
           className={cn(
-            "pointer-events-none absolute top-0 left-5 right-5 h-px",
-            "bg-gradient-to-r from-transparent via-[#eab308]/70 dark:via-[#ffe17c]/60 to-transparent",
-            "opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            "pointer-events-none absolute top-0 left-0 right-0 h-0.5",
+            "bg-[#ffe17c]",
+            "opacity-0 group-hover:opacity-100 transition-opacity duration-150"
           )}
         />
 
@@ -89,11 +89,11 @@ export function EditorialNode({
             align === "right" ? "lg:justify-end" : "justify-start"
           )}
         >
-          <span className="font-mono text-[10px] font-bold tracking-[0.18em] text-[#171e19]/70 dark:text-[#ffe17c]/90">
+          <span className="font-pixel text-[10px] font-bold tracking-[0.16em] text-[#171e19] dark:text-[#ffe17c]">
             {index}
           </span>
-          <span className="h-px w-4 bg-[#171e19]/25 dark:bg-[#b7c6c2]/30" />
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#171e19]/80 dark:text-[#b7c6c2]">
+          <span className="h-0.5 w-3 bg-[#171e19]/30 dark:bg-[#b7c6c2]/30" />
+          <span className="font-pixel text-[9px] font-semibold uppercase tracking-[0.14em] text-[#171e19]/80 dark:text-[#b7c6c2]">
             {eyebrow}
           </span>
         </div>

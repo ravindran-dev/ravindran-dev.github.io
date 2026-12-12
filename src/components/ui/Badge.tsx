@@ -28,14 +28,14 @@ export function Badge({
   }[variant];
 
   const sizeStyles = {
-    sm: "px-2.5 py-0.5 text-xs font-mono tracking-tight",
-    md: "px-3 py-1 text-xs font-mono font-medium",
+    sm: "px-2.5 py-0.5 text-[10px] font-pixel tracking-tight",
+    md: "px-3 py-1 text-[11px] font-pixel font-bold",
   }[size];
 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-md border font-normal transition-colors",
+        "inline-flex items-center gap-1 rounded-none border-2 font-normal transition-colors",
         variantStyles,
         sizeStyles,
         className

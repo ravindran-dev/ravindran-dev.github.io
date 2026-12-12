@@ -37,7 +37,7 @@ export default function ExperiencePage() {
         {EXPERIENCES.map((exp, idx) => (
           <div key={idx} className="relative group">
             {/* Timeline Node Icon */}
-            <div className="absolute -left-[30px] sm:-left-[38px] top-1.5 w-6 sm:w-8 h-6 sm:h-8 rounded-full border-2 border-[#ffe17c] bg-white dark:bg-[#171e19] flex items-center justify-center text-[#171e19] dark:text-[#ffe17c] shadow-xs group-hover:scale-110 transition-transform">
+            <div className="absolute -left-[30px] sm:-left-[38px] top-1.5 w-6 sm:w-8 h-6 sm:h-8 rounded-none border-2 border-[#ffe17c] bg-white dark:bg-[#171e19] flex items-center justify-center text-[#171e19] dark:text-[#ffe17c] shadow-[2px_2px_0_0_var(--pixel-shadow)] transition-transform">
               {idx === 0 ? (
                 <Cpu className="w-3 sm:w-3.5 h-3 sm:h-3.5" />
               ) : idx === 1 ? (
@@ -121,7 +121,7 @@ export default function ExperiencePage() {
         </Link>
         <Link
           href="/projects"
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#171e19] bg-[#ffe17c] hover:bg-[#f5d45d] px-5 py-2.5 rounded-xl shadow-xs transition-transform hover:scale-105"
+          className="inline-flex items-center gap-2 text-xs font-pixel uppercase font-bold px-5 py-2.5 pixel-btn-primary"
         >
           <span>View Featured Projects</span>
           <ArrowRight className="w-4 h-4" />

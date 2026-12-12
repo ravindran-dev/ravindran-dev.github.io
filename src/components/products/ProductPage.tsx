@@ -96,7 +96,7 @@ export function ProductPage({ product }: { product: Product }) {
                 href={product.repository}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#171e19]/15 dark:border-white/15 bg-surface-muted dark:bg-white/5 px-3 py-1 text-xs font-mono text-foreground dark:text-white/80 transition hover:bg-black/5 dark:hover:bg-white/10"
+                className="inline-flex items-center gap-1.5 rounded-none border-2 border-[#171e19]/25 dark:border-white/25 bg-surface-muted dark:bg-white/5 px-3 py-1 text-xs font-mono text-foreground dark:text-white/90 transition hover:border-[#ffe17c]"
               >
                 <Github size={14} /> GitHub Repository <ArrowUpRight size={13} />
               </a>
@@ -109,17 +109,17 @@ export function ProductPage({ product }: { product: Product }) {
               <div className="flex items-center gap-3.5 mb-5">
                 <ProductMark product={product} />
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center rounded-full border border-[#171e19]/15 dark:border-white/20 bg-surface-muted dark:bg-white/10 px-3 py-1 text-xs font-mono uppercase tracking-wider text-foreground dark:text-white">
+                  <span className="inline-flex items-center rounded-none border-2 border-[#171e19]/25 dark:border-white/25 bg-surface-muted dark:bg-white/10 px-3 py-1 text-[10px] font-pixel uppercase tracking-wider text-foreground dark:text-white">
                     {product.category}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#171e19]/15 dark:border-white/15 bg-surface-muted dark:bg-white/5 px-3 py-1 text-xs font-mono text-muted dark:text-white/80">
-                    <span className="h-2 w-2 rounded-full bg-[#ffe17c] animate-pulse" />
+                  <span className="inline-flex items-center gap-1.5 rounded-none border-2 border-[#171e19]/25 dark:border-white/25 bg-surface-muted dark:bg-white/5 px-3 py-1 text-[10px] font-pixel text-muted dark:text-white/85">
+                    <span className="h-2 w-2 rounded-none bg-[#ffe17c] animate-pulse" />
                     {product.status}
                   </span>
                 </div>
               </div>
 
-              <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl xl:text-6xl text-white leading-[1.1]">
+              <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl uppercase text-white leading-[0.95]">
                 {product.name}
               </h1>
 
@@ -135,21 +135,21 @@ export function ProductPage({ product }: { product: Product }) {
                 {product.splitDownload ? (
                   <a
                     href="#downloads"
-                    className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold uppercase tracking-wider bg-[#ffe17c] hover:bg-[#f5d45d] text-[#171e19] shadow-md transition-transform hover:-translate-y-0.5"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-pixel uppercase tracking-wider pixel-btn-primary"
                   >
                     <Download size={16} /> {product.splitDownload.label}
                   </a>
                 ) : hasDownloads && primaryDownload ? (
                   <a
                     href={primaryDownload.url}
-                    className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold uppercase tracking-wider bg-[#ffe17c] hover:bg-[#f5d45d] text-[#171e19] shadow-md transition-transform hover:-translate-y-0.5"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-pixel uppercase tracking-wider pixel-btn-primary"
                   >
                     <Download size={16} /> Download {primaryDownload.format} ({(primaryDownload.size / (1024 * 1024)).toFixed(0)}MB)
                   </a>
                 ) : (
                   <a
                     href="#install"
-                    className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold uppercase tracking-wider bg-[#ffe17c] hover:bg-[#f5d45d] text-[#171e19] shadow-md transition-transform hover:-translate-y-0.5"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-pixel uppercase tracking-wider pixel-btn-primary"
                   >
                     <Terminal size={16} /> {product.primaryAction?.label ?? "Install & Run"}
                   </a>
@@ -157,7 +157,7 @@ export function ProductPage({ product }: { product: Product }) {
 
                 <a
                   href="#install"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#171e19]/15 dark:border-white/20 bg-surface-muted dark:bg-white/5 px-4 py-2.5 text-xs font-medium text-foreground dark:text-white transition hover:bg-black/5 dark:hover:bg-white/10"
+                  className="inline-flex items-center gap-2 pixel-btn-secondary border-white/25 bg-surface-muted dark:bg-white/5 px-4 py-2.5 text-xs font-medium text-foreground dark:text-white hover:bg-black/5 dark:hover:bg-white/10"
                 >
                   <Code2 size={15} /> Installation &amp; SDK
                 </a>
@@ -173,25 +173,25 @@ export function ProductPage({ product }: { product: Product }) {
               </div>
 
               {/* Hero facts strip */}
-              <div className="mt-10 grid grid-cols-2 gap-4 border-t border-[#171e19]/10 dark:border-white/10 pt-5 sm:grid-cols-4">
+              <div className="mt-10 grid grid-cols-2 gap-4 border-t-2 border-[#171e19]/15 dark:border-white/15 pt-5 sm:grid-cols-4">
                 <div>
-                  <span className="block text-[10px] font-mono uppercase tracking-wider text-[#b7c6c2]">Release Version</span>
+                  <span className="block text-[10px] font-pixel uppercase tracking-wider text-[#b7c6c2]">Release Version</span>
                   <strong className="mt-1 block text-xs font-semibold text-white">{version}</strong>
                 </div>
                 <div>
-                  <span className="block text-[10px] font-mono uppercase tracking-wider text-[#b7c6c2]">Architecture</span>
+                  <span className="block text-[10px] font-pixel uppercase tracking-wider text-[#b7c6c2]">Architecture</span>
                   <strong className="mt-1 block text-xs font-semibold text-white">
                     {product.downloads?.[0]?.architecture ?? (product.platforms[0]?.includes("ARM") ? "ARM64" : "Universal / Multi")}
                   </strong>
                 </div>
                 <div>
-                  <span className="block text-[10px] font-mono uppercase tracking-wider text-[#b7c6c2]">Platforms</span>
+                  <span className="block text-[10px] font-pixel uppercase tracking-wider text-[#b7c6c2]">Platforms</span>
                   <strong className="mt-1 block text-xs font-semibold text-white truncate">
                     {product.platforms[0]?.split("(")[0].trim()}
                   </strong>
                 </div>
                 <div>
-                  <span className="block text-[10px] font-mono uppercase tracking-wider text-[#b7c6c2]">License</span>
+                  <span className="block text-[10px] font-pixel uppercase tracking-wider text-[#b7c6c2]">License</span>
                   <strong className="mt-1 block text-xs font-semibold text-white">{product.license ?? "Open Source (MIT/GPL)"}</strong>
                 </div>
               </div>
@@ -199,26 +199,22 @@ export function ProductPage({ product }: { product: Product }) {
 
             {/* Right preview / terminal window */}
             <div className="lg:col-span-5 w-full">
-              <div className="rounded-2xl border border-[#171e19]/15 dark:border-white/15 bg-[#f8f9fa] dark:bg-[#202a24] backdrop-blur-xl p-5 sm:p-6 shadow-xl dark:shadow-2xl relative overflow-hidden">
-                <div
-                  className="absolute -right-16 -top-16 h-56 w-56 rounded-full blur-3xl pointer-events-none opacity-15 bg-[#ffe17c]"
-                />
-
+              <div className="rounded-none border-2 border-[#171e19]/25 dark:border-white/25 bg-[#f8f9fa] dark:bg-[#202a24] p-5 sm:p-6 shadow-[6px_6px_0_0_#0a0e0b] relative overflow-hidden">
                 {/* Window header */}
-                <div className="flex items-center justify-between border-b border-[#171e19]/10 dark:border-white/10 pb-3.5">
+                <div className="flex items-center justify-between border-b-2 border-[#171e19]/15 dark:border-white/15 pb-3.5">
                   <div className="flex items-center gap-2">
-                    <span className="h-3 w-3 rounded-full bg-red-500/80" />
-                    <span className="h-3 w-3 rounded-full bg-yellow-500/80" />
-                    <span className="h-3 w-3 rounded-full bg-green-500/80" />
+                    <span className="h-3 w-3 rounded-none bg-[#ff5f56] border border-black/30" />
+                    <span className="h-3 w-3 rounded-none bg-[#ffbd2e] border border-black/30" />
+                    <span className="h-3 w-3 rounded-none bg-[#27c93f] border border-black/30" />
                     <span className="ml-2 font-mono text-xs text-muted">{product.slug} · console</span>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#171e19]/15 dark:border-[#ffe17c]/30 bg-[#ffe17c]/15 px-2.5 py-0.5 text-[10px] font-mono font-medium text-[#171e19] dark:text-[#ffe17c]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#ffe17c] animate-pulse" /> VERIFIED
+                  <span className="inline-flex items-center gap-1.5 rounded-none border-2 border-[#171e19]/20 dark:border-[#ffe17c]/40 bg-[#ffe17c]/15 px-2.5 py-0.5 text-[9px] font-pixel font-medium text-[#171e19] dark:text-[#ffe17c]">
+                    <span className="h-1.5 w-1.5 rounded-none bg-[#ffe17c] animate-pulse" /> VERIFIED
                   </span>
                 </div>
 
                 {/* Terminal Quick Start Block */}
-                <div className="mt-4 rounded-xl bg-white dark:bg-[#171e19] p-4 border border-[#171e19]/10 dark:border-white/10 font-mono">
+                <div className="mt-4 rounded-none bg-white dark:bg-[#171e19] p-4 border-2 border-[#171e19]/15 dark:border-white/15 font-mono">
                   <div className="flex items-center justify-between text-[11px] text-muted mb-2">
                     <span className="flex items-center gap-1.5">
                       <Terminal size={13} className="text-[#ffe17c]" />
@@ -226,7 +222,7 @@ export function ProductPage({ product }: { product: Product }) {
                     </span>
                     <button
                       onClick={() => copyToClipboard(product.install[0]?.command || "", "hero-cmd")}
-                      className="inline-flex items-center gap-1 rounded bg-black/5 dark:bg-white/10 px-2 py-0.5 text-[10px] text-foreground dark:text-white/70 hover:bg-black/10 dark:hover:bg-white/20 hover:text-foreground dark:hover:text-white transition"
+                      className="inline-flex items-center gap-1 rounded-none border border-border bg-black/5 dark:bg-white/10 px-2 py-0.5 text-[10px] text-foreground dark:text-white/80 hover:border-[#ffe17c] transition"
                     >
                       {copiedText === "hero-cmd" ? <Check size={11} className="text-[#ffe17c]" /> : <Copy size={11} />}
                       {copiedText === "hero-cmd" ? "Copied" : "Copy"}
@@ -239,25 +235,25 @@ export function ProductPage({ product }: { product: Product }) {
 
                 {/* Specs Grid Chips */}
                 <div className="mt-4 grid grid-cols-2 gap-2.5 font-mono text-xs">
-                  <div className="rounded-lg bg-white dark:bg-white/[0.03] border border-[#171e19]/10 dark:border-white/10 p-3">
+                  <div className="rounded-none bg-white dark:bg-white/[0.03] border-2 border-[#171e19]/15 dark:border-white/15 p-3">
                     <span className="text-[10px] uppercase tracking-wider text-muted block">Primary Stack</span>
                     <span className="text-foreground dark:text-white font-medium mt-1 block truncate">
                       {product.stack.slice(0, 2).join(", ")}
                     </span>
                   </div>
-                  <div className="rounded-lg bg-white dark:bg-white/[0.03] border border-[#171e19]/10 dark:border-white/10 p-3">
+                  <div className="rounded-none bg-white dark:bg-white/[0.03] border-2 border-[#171e19]/15 dark:border-white/15 p-3">
                     <span className="text-[10px] uppercase tracking-wider text-muted block">Languages</span>
                     <span className="text-foreground dark:text-white font-medium mt-1 block truncate">
                       {product.languages.join(", ")}
                     </span>
                   </div>
-                  <div className="rounded-lg bg-white dark:bg-white/[0.03] border border-[#171e19]/10 dark:border-white/10 p-3">
+                  <div className="rounded-none bg-white dark:bg-white/[0.03] border-2 border-[#171e19]/15 dark:border-white/15 p-3">
                     <span className="text-[10px] uppercase tracking-wider text-muted block">Release Stage</span>
                     <span className="text-[#171e19] dark:text-[#ffe17c] font-medium mt-1 block">
                       {product.status}
                     </span>
                   </div>
-                  <div className="rounded-lg bg-white dark:bg-white/[0.03] border border-[#171e19]/10 dark:border-white/10 p-3">
+                  <div className="rounded-none bg-white dark:bg-white/[0.03] border-2 border-[#171e19]/15 dark:border-white/15 p-3">
                     <span className="text-[10px] uppercase tracking-wider text-muted block">Integrity</span>
                     <span className="text-[#171e19] dark:text-[#ffe17c] font-medium mt-1 block">
                       SHA-256 Audited
@@ -266,7 +262,7 @@ export function ProductPage({ product }: { product: Product }) {
                 </div>
 
                 {product.developmentVersion && (
-                  <div className="mt-3 rounded-lg bg-white dark:bg-white/[0.02] border border-[#171e19]/10 dark:border-white/5 px-3 py-2 flex items-center justify-between font-mono text-[11px]">
+                  <div className="mt-3 rounded-none bg-white dark:bg-white/[0.02] border border-[#171e19]/15 dark:border-white/10 px-3 py-2 flex items-center justify-between font-mono text-[11px]">
                     <span className="text-muted">Manifest Revision:</span>
                     <span className="text-[#171e19] dark:text-[#ffe17c] font-medium">{product.developmentVersion}</span>
                   </div>
@@ -300,13 +296,13 @@ export function ProductPage({ product }: { product: Product }) {
               {product.downloads?.map((asset) => (
                 <article
                   key={asset.url}
-                  className="rounded-xl border border-border/80 bg-card p-5 transition-all hover:border-primary/40 hover:shadow-md flex flex-col justify-between"
+                  className="rounded-none border-2 border-border bg-card p-5 shadow-[4px_4px_0_0_var(--pixel-shadow)] transition-all hover:border-[#ffe17c] flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="rounded bg-primary/10 px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider text-primary">
+                          <span className="rounded-none border border-[#ffe17c]/50 bg-[#ffe17c]/15 px-2 py-0.5 text-[10px] font-pixel font-bold uppercase tracking-wider text-foreground dark:text-[#ffe17c]">
                             {asset.format}
                           </span>
                           <span className="text-[11px] font-mono text-muted">
@@ -317,7 +313,7 @@ export function ProductPage({ product }: { product: Product }) {
                           {asset.label}
                         </h3>
                       </div>
-                      <span className="rounded-full border border-border bg-surface-muted px-2 py-0.5 text-[10px] font-mono text-muted">
+                      <span className="rounded-none border border-border bg-surface-muted px-2 py-0.5 text-[10px] font-mono text-muted">
                         {asset.size < 1024 * 1024 ? `${Math.max(1, Math.round(asset.size / 1024))} KiB` : `${(asset.size / (1024 * 1024)).toFixed(1)} MiB`}
                       </span>
                     </div>
@@ -348,13 +344,13 @@ export function ProductPage({ product }: { product: Product }) {
                     )}
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-border/60 flex items-center justify-between">
+                  <div className="mt-5 pt-4 border-t-2 border-border/60 flex items-center justify-between">
                     <span className="text-[11px] text-muted">
                       {asset.status === "preview" ? "Developer Preview Build" : "Release Asset"}
                     </span>
                     <a
                       href={asset.url}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-foreground px-4 py-2 text-xs font-semibold text-background transition-transform hover:-translate-y-0.5"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-pixel uppercase font-bold pixel-btn-primary"
                     >
                       <Download size={13} /> Download {asset.format}
                     </a>
@@ -608,10 +604,10 @@ export function ProductPage({ product }: { product: Product }) {
 
           {/* Active Command Window */}
           {product.install[activeInstallTab] && (
-            <div className="rounded-xl border border-white/10 bg-[#202a24] p-5 text-white shadow-xl">
-              <div className="flex items-center justify-between pb-3 border-b border-white/10 text-xs font-mono text-[#b7c6c2]">
+            <div className="rounded-none border-2 border-white/20 bg-[#202a24] p-5 text-white shadow-[5px_5px_0_0_#0a0e0b]">
+              <div className="flex items-center justify-between pb-3 border-b-2 border-white/10 text-xs font-mono text-[#b7c6c2]">
                 <span className="flex items-center gap-2">
-                  <Terminal size={14} className="text-primary" />
+                  <Terminal size={14} className="text-[#ffe17c]" />
                   {product.install[activeInstallTab].label}
                 </span>
                 <button
@@ -621,7 +617,7 @@ export function ProductPage({ product }: { product: Product }) {
                       `install-tab-${activeInstallTab}`
                     )
                   }
-                  className="inline-flex items-center gap-1.5 rounded bg-white/10 px-2.5 py-1 text-xs text-white/90 hover:bg-white/20 transition"
+                  className="inline-flex items-center gap-1.5 rounded-none border border-white/20 bg-white/10 px-2.5 py-1 text-[10px] font-pixel text-white/90 hover:border-[#ffe17c] transition"
                 >
                   {copiedText === `install-tab-${activeInstallTab}` ? (
                     <Check size={12} className="text-emerald-400" />

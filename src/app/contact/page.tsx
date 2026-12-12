@@ -267,7 +267,7 @@ export default function ContactPage() {
                 <h3 className="text-lg sm:text-xl font-bold text-foreground font-heading">
                   Direct In-Web Message
                 </h3>
-                <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-[#ffe17c]/20 text-[#171e19] dark:text-[#ffe17c] font-bold border border-[#ffe17c]/40">
+                <span className="text-[9px] font-pixel px-2.5 py-0.5 rounded-none bg-[#ffe17c]/20 text-[#171e19] dark:text-[#ffe17c] font-bold border-2 border-[#ffe17c]/50">
                   Direct Delivery
                 </span>
               </div>
@@ -305,7 +305,7 @@ export default function ContactPage() {
 
             {success ? (
               <div className="p-8 rounded-2xl bg-[#ffe17c]/10 dark:bg-[#202a24] border border-[#ffe17c]/30 text-center space-y-3">
-                <div className="w-12 h-12 rounded-full bg-[#ffe17c]/20 text-[#171e19] dark:text-[#ffe17c] mx-auto flex items-center justify-center shadow-xs">
+                <div className="w-12 h-12 rounded-none border-2 border-[#ffe17c]/50 bg-[#ffe17c]/20 text-[#171e19] dark:text-[#ffe17c] mx-auto flex items-center justify-center">
                   <Check className="w-6 h-6" />
                 </div>
                 <h4 className="text-base font-bold text-foreground font-heading">
@@ -404,7 +404,7 @@ export default function ContactPage() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="flex-1 py-3.5 rounded-xl bg-[#ffe17c] hover:bg-[#f5d45d] disabled:opacity-60 text-[#171e19] text-xs sm:text-sm font-bold shadow-xs transition-transform hover:scale-[1.01] flex items-center justify-center gap-2"
+                    className="flex-1 py-3.5 pixel-btn-primary disabled:opacity-60 text-xs font-pixel uppercase font-bold flex items-center justify-center gap-2"
                   >
                     {loading ? (
                       <>
@@ -422,7 +422,7 @@ export default function ContactPage() {
                     href={gmailFallbackHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-5 py-3.5 rounded-xl border border-border bg-surface hover:border-[#ffe17c] text-foreground text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-1.5 shrink-0"
+                    className="px-5 py-3.5 pixel-btn-secondary bg-surface text-foreground text-xs font-pixel uppercase font-bold flex items-center justify-center gap-1.5 shrink-0"
                   >
                     <span>Send via Gmail</span>
                     <ArrowUpRight className="w-4 h-4" />
@@ -444,7 +444,7 @@ export default function ContactPage() {
         </Link>
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#171e19] bg-[#ffe17c] hover:bg-[#f5d45d] px-5 py-2.5 rounded-xl shadow-xs transition-transform hover:scale-105"
+          className="inline-flex items-center gap-2 text-xs font-pixel uppercase font-bold px-5 py-2.5 pixel-btn-primary"
         >
           <span>Return to Home</span>
           <ArrowRight className="w-4 h-4" />

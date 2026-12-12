@@ -46,18 +46,25 @@ const config: Config = {
         card: "var(--card)",
       },
       fontFamily: {
-        display: ["var(--font-anton)", "Anton", "Impact", "sans-serif"],
-        heading: ["var(--font-anton)", "Anton", "Impact", "sans-serif"],
-        sans: ["Satoshi", "var(--font-inter)", "-apple-system", "sans-serif"],
-        body: ["Satoshi", "var(--font-inter)", "-apple-system", "sans-serif"],
-        mono: ["var(--font-mono)", "monospace"],
+        display: ["var(--font-pixel-display)", "Pixelify Sans", "Silkscreen", "monospace"],
+        heading: ["var(--font-pixel-display)", "Pixelify Sans", "Silkscreen", "monospace"],
+        pixel: ["var(--font-pixel)", "Silkscreen", "Press Start 2P", "monospace"],
+        sans: ["var(--font-mono)", "JetBrains Mono", "ui-monospace", "monospace"],
+        body: ["var(--font-mono)", "JetBrains Mono", "ui-monospace", "monospace"],
+        mono: ["var(--font-mono)", "JetBrains Mono", "ui-monospace", "monospace"],
       },
       transitionTimingFunction: {
-        brutalist: "cubic-bezier(0.4, 0, 0.2, 1)",
+        brutalist: "steps(4, end)",
       },
       borderRadius: {
-        xl: "12px",
-        "2xl": "16px",
+        none: "0px",
+        sm: "0px",
+        DEFAULT: "0px",
+        md: "0px",
+        lg: "0px",
+        xl: "0px",
+        "2xl": "0px",
+        "3xl": "0px",
       },
       keyframes: {
         marquee: {

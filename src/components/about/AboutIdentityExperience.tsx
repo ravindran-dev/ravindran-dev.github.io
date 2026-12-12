@@ -267,24 +267,10 @@ export function AboutIdentityExperience() {
       onMouseLeave={handleMouseLeave}
       className="relative w-full overflow-hidden bg-white dark:bg-[#171e19] text-foreground"
     >
-      {/* Subtle 40px Grid + Film Grain Atmosphere */}
+      {/* Subtle Pixel Grid Atmosphere */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-60 dark:opacity-80"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.025] dark:opacity-[0.04]"
-        style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
-        }}
-      />
-
-      {/* Ambient Top & Center Studio Radial Light */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[540px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,225,124,0.12)_0%,transparent_65%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(255,225,124,0.08)_0%,transparent_65%)] blur-3xl"
+        className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-80"
       />
 
       <div className="relative z-10 max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-5 sm:pt-10 pb-12 sm:pb-20">
@@ -295,8 +281,8 @@ export function AboutIdentityExperience() {
           transition={{ duration: 0.5 }}
           className="flex items-center justify-between gap-2 pb-4 sm:pb-8"
         >
-          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1 sm:px-3 rounded-full border border-[#171e19]/15 dark:border-[#b7c6c2]/20 bg-white/90 dark:bg-[#202a24]/85 backdrop-blur-md text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#171e19] dark:text-white">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#eab308] dark:bg-[#ffe17c] animate-pulse" />
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1 sm:px-3 rounded-none border-2 border-[#171e19]/25 dark:border-[#b7c6c2]/25 bg-white dark:bg-[#202a24] shadow-[2px_2px_0_0_var(--pixel-shadow)] text-[9px] sm:text-[10px] font-pixel font-bold uppercase tracking-[0.14em] text-[#171e19] dark:text-white">
+            <span className="w-2 h-2 rounded-none bg-[#eab308] dark:bg-[#ffe17c] animate-pulse" />
             <span className="sm:hidden">ABOUT // DOSSIER</span>
             <span className="hidden sm:inline">ABOUT // PERSONAL DOSSIER</span>
           </div>
@@ -306,7 +292,7 @@ export function AboutIdentityExperience() {
               href={PERSONAL_INFO.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full border border-[#171e19]/15 dark:border-[#b7c6c2]/20 bg-white/90 dark:bg-[#202a24]/85 hover:border-[#171e19]/40 dark:hover:border-[#ffe17c] font-mono text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#171e19] dark:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-none border-2 border-[#171e19]/25 dark:border-[#b7c6c2]/25 bg-white dark:bg-[#202a24] hover:border-[#ffe17c] shadow-[2px_2px_0_0_var(--pixel-shadow)] font-pixel text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#171e19] dark:text-white transition-colors"
             >
               <FileText size={11} className="text-[#171e19] dark:text-[#ffe17c]" />
               <span>Resume PDF</span>
@@ -315,7 +301,7 @@ export function AboutIdentityExperience() {
               href={PERSONAL_INFO.terminalPortfolioUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#171e19]/15 dark:border-[#ffe17c]/30 bg-white/90 dark:bg-[#202a24]/85 hover:border-[#171e19]/40 dark:hover:border-[#ffe17c] font-mono text-[10px] font-bold uppercase tracking-wider text-[#171e19] dark:text-[#ffe17c] transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-none border-2 border-[#171e19]/25 dark:border-[#ffe17c]/40 bg-white dark:bg-[#202a24] hover:border-[#ffe17c] shadow-[2px_2px_0_0_var(--pixel-shadow)] font-pixel text-[10px] font-bold uppercase tracking-wider text-[#171e19] dark:text-[#ffe17c] transition-colors"
             >
               <Terminal size={12} className="text-[#171e19] dark:text-[#ffe17c]" />
               <span>CLI Edition</span>
@@ -392,13 +378,13 @@ export function AboutIdentityExperience() {
           <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
             <Link
               href="/projects"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#171e19]/15 dark:border-[#b7c6c2]/20 hover:border-[#ffe17c] text-xs font-mono font-bold uppercase tracking-wider transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 pixel-btn-secondary bg-white dark:bg-[#202a24] text-xs font-pixel font-bold uppercase tracking-wider"
             >
               <span>Projects</span>
             </Link>
             <Link
               href="/experience"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#ffe17c] hover:bg-[#f5d45d] text-[#171e19] text-xs font-mono font-bold uppercase tracking-wider shadow-xs transition-transform hover:scale-[1.02]"
+              className="inline-flex items-center gap-2 px-5 py-2.5 pixel-btn-primary text-xs font-pixel font-bold uppercase tracking-wider"
             >
               <span>Experience</span>
               <ArrowRight size={14} />
