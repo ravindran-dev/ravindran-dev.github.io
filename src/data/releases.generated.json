@@ -1,13 +1,61 @@
 {
   "arch-linux-dev-pack": {
-    "syncedAt": "2026-11-17T16:55:57.956Z",
-    "releases": [],
+    "syncedAt": "2026-12-12T07:12:08.920Z",
+    "releases": [
+      {
+        "version": "0.2.0-preview.1",
+        "tag": "v0.2.0-preview.1",
+        "date": "2026-12-12",
+        "summary": "**Product page:** https://ravindran-dev.github.io/dmon/\n\n**Known bug in this image:** the installed desktop has no Waybar (the top bar). A fixed image is being built.\n\n## Dmon Full ISO preview\n\nDmon Linux 0.2.0 for x86_64 PCs. The Full ISO includes the packages for offline Standard and Minimal installations with Mesa. Boot it in UEFI with Secure Boot off.\n\n**Preview: try it in a virtual machine or on a spare drive, and back up first.** This ISO booted from emulated USB in a virtual machine. Offline ext4, Btrfs and portable USB installs passed in virtual machines using a test build of the image with the same installer plus an automation hook. Tests also covered installing into unallocated space beside a simulated Windows layout and rejecting a disk that was too small. This preview uses the development package key. Physical SSD testing and the public Dmon update repository are pending.\n\nThe release tag includes the source available at publication. The attached image was built before some of the latest desktop changes in that source, including the fix that keeps Waybar running and hiding the GPU item on computers without an NVIDIA GPU.\n\n## Download and reassemble\n\nDownload `part01`, `part02`, `part03` and the checksum files into the same folder. The three parts total 4.12 GiB. Allow about 8.3 GiB of free space while keeping both the parts and the assembled ISO.\n\nOn Linux, run these commands in the download folder.\n\n```bash\nsha256sum -c dmon-linux-2026.12.11-x86_64-full.iso.parts.sha256\ncat dmon-linux-2026.12.11-x86_64-full.iso.part01 \\\n    dmon-linux-2026.12.11-x86_64-full.iso.part02 \\\n    dmon-linux-2026.12.11-x86_64-full.iso.part03 \\\n    > dmon-linux-2026.12.11-x86_64-full.iso\nsha256sum -c dmon-linux-2026.12.11-x86_64-full.iso.sha256\n```\n\nOn Windows, run this in PowerShell in the download folder.\n\n```powershell\ncmd /c 'copy /b dmon-linux-2026.12.11-x86_64-full.iso.part01+dmon-linux-2026.12.11-x86_64-full.iso.part02+dmon-linux-2026.12.11-x86_64-full.iso.part03 dmon-linux-2026.12.11-x86_64-full.iso'\n(Get-FileHash .\\dmon-linux-2026.12.11-x86_64-full.iso -Algorithm SHA256).Hash.ToLower()\n```\n\nThe assembled ISO must have this SHA-256 digest.\n\n```\n5ee15b9296742f00ef8f11ae44f94581b9db9f682c38cdf8861566be8ea13938\n```\n\nWrite the assembled ISO to a USB installer drive, boot from it and select the SSD in the installer. Clean and Portable modes erase the selected target. See the [USB guide](https://github.com/ravindran-dev/Dmon/blob/v0.2.0-preview.1/linux/docs/usb.md) and [installation guide](https://github.com/ravindran-dev/Dmon/blob/v0.2.0-preview.1/linux/docs/installation.md).\n\n",
+        "url": "https://github.com/ravindran-dev/Dmon/releases/tag/v0.2.0-preview.1",
+        "status": "preview",
+        "source": "ravindran-dev/swayfx",
+        "assets": [
+          {
+            "name": "dmon-linux-2026.12.11-x86_64-full.iso.part01",
+            "url": "https://github.com/ravindran-dev/Dmon/releases/download/v0.2.0-preview.1/dmon-linux-2026.12.11-x86_64-full.iso.part01",
+            "size": 1610612736,
+            "contentType": "application/octet-stream",
+            "digest": "sha256:ea0248a5488f85dfbc8838a6361461a48effb18d3115512534c7813d388b988c"
+          },
+          {
+            "name": "dmon-linux-2026.12.11-x86_64-full.iso.part02",
+            "url": "https://github.com/ravindran-dev/Dmon/releases/download/v0.2.0-preview.1/dmon-linux-2026.12.11-x86_64-full.iso.part02",
+            "size": 1610612736,
+            "contentType": "application/octet-stream",
+            "digest": "sha256:37ebb609489f3692d76d9e7569873deb876394ed84f3a61f20304420ad9dfe87"
+          },
+          {
+            "name": "dmon-linux-2026.12.11-x86_64-full.iso.part03",
+            "url": "https://github.com/ravindran-dev/Dmon/releases/download/v0.2.0-preview.1/dmon-linux-2026.12.11-x86_64-full.iso.part03",
+            "size": 1203949568,
+            "contentType": "application/octet-stream",
+            "digest": "sha256:e3b0423e72c46547d311deaf946ea2f57853e463c0e26759148f4866b4297cba"
+          },
+          {
+            "name": "dmon-linux-2026.12.11-x86_64-full.iso.parts.sha256",
+            "url": "https://github.com/ravindran-dev/Dmon/releases/download/v0.2.0-preview.1/dmon-linux-2026.12.11-x86_64-full.iso.parts.sha256",
+            "size": 333,
+            "contentType": "application/octet-stream",
+            "digest": "sha256:348650e594b60736b7bf315758dd8346de67db7010342c10da65e9d168a9672d"
+          },
+          {
+            "name": "dmon-linux-2026.12.11-x86_64-full.iso.sha256",
+            "url": "https://github.com/ravindran-dev/Dmon/releases/download/v0.2.0-preview.1/dmon-linux-2026.12.11-x86_64-full.iso.sha256",
+            "size": 104,
+            "contentType": "application/octet-stream",
+            "digest": "sha256:320e6280a72db17a674ad024b655ed7053cc46ae28af8e50bd88e60ca6155bdf"
+          }
+        ]
+      }
+    ],
     "tags": [
-      "ravindran-dev/nvim:v0.1.0"
+      "ravindran-dev/nvim:v0.1.0",
+      "ravindran-dev/swayfx:v0.2.0-preview.1"
     ]
   },
   "archon": {
-    "syncedAt": "2026-11-17T16:55:58.971Z",
+    "syncedAt": "2026-12-12T07:12:10.399Z",
     "releases": [
       {
         "version": "0.1.1",
@@ -25,8 +73,44 @@
     ]
   },
   "hertix": {
-    "syncedAt": "2026-11-17T16:55:56.908Z",
+    "syncedAt": "2026-12-12T07:12:08.130Z",
     "releases": [
+      {
+        "version": "1.0.25",
+        "tag": "v1.0.25",
+        "date": "2026-12-06",
+        "summary": "Hertix 1.0.25\n\n- Add adaptive HERTIX home-screen music widget (compact and expanded layouts) with artwork, track/artist info, play/pause/previous/next controls, and cold-start playback recovery.\n- Improve lock-screen media controls and Media3 playback notification with dedicated \"playback\" channel (ID 8), HERTIX notification icon, music MediaMetadata, and fallback artwork.\n- Deep-link widget, notification, and lock-screen taps directly to the HERTIX player screen.\n\nHertix 1.0.24\n\n- Add true equal-power audio crossfade (1–12s, off by default) in Playback settings with dual-deck Media3 overlap and pause/resume/skip/shuffle/repeat handling.\n- Preserve native Media3 gapless playback when crossfade is off.\n- Add automatic recovery of interrupted and queued downloads after app restart or device reboot via JobScheduler + BOOT_COMPLETED receiver, with partial-file validation and paused/cancelled job exclusion.\n\nHertix 1.0.23\n\n- Search exact-video, regional catalog and transliterated title sources together, keeping responsive results and prioritizing synchronized lyrics.\n- Add additional regional timed lyric catalogs and timed video-caption fallback when a catalog has no match.\n- Refresh the music client version from its service page so exact-video lyric requests remain compatible as that service changes.\n- Cancel an old track’s lyric lookup cleanly when playback changes, so results cannot overwrite the current lyric state.\n- Keep each playlist track linked to its exact video so source-based lyrics lookup works for individual songs.\n- Search lyrics catalogs with native-script and Latin transliterations for Tamil and other Indian languages.\n- Prefer time-synchronized lyrics when available and avoid false line highlighting for plain lyrics.\n- Replace saved plain lyrics with synchronized lyrics when a better match is found.\n- Prevent a crash when older saved tracks are opened or rescanned after adding optional lyric source metadata.\n- Keep older library records and backups compatible with the new lyric source field.\n\nHertix 1.0.22\n\n- Regional lyrics search now tries original-script and Tanglish queries and checks several closely matched YouTube Music sources.\n- Download playlists directly from YouTube search results.\n- Playlist retries skip completed tracks and retry failed tracks only. Older jobs recover completed tracks from saved files.\n- Show the Hertix symbol when song artwork is unavailable.\n- Make contextual popups and update notices more translucent so the page behind them remains visible.\n",
+        "url": "https://github.com/ravindran-dev/Hertix/releases/tag/v1.0.25",
+        "status": "stable",
+        "source": "ravindran-dev/Hertix",
+        "assets": [
+          {
+            "name": "app-release.apk",
+            "url": "https://github.com/ravindran-dev/Hertix/releases/download/v1.0.25/app-release.apk",
+            "size": 124984471,
+            "contentType": "application/vnd.android.package-archive",
+            "digest": "sha256:48ba9d05a6f13270eaea13713231834f93f7e3692e8c98a40d0a02ad3ba14c4d"
+          }
+        ]
+      },
+      {
+        "version": "1.0.24",
+        "tag": "v1.0.24",
+        "date": "2026-12-06",
+        "summary": "Hertix 1.0.24\n\n- Add true equal-power audio crossfade (1–12s, off by default) in Playback settings with dual-deck Media3 overlap and pause/resume/skip/shuffle/repeat handling.\n- Preserve native Media3 gapless playback when crossfade is off.\n- Add automatic recovery of interrupted and queued downloads after app restart or device reboot via JobScheduler + BOOT_COMPLETED receiver, with partial-file validation and paused/cancelled job exclusion.\n\nHertix 1.0.23\n\n- Search exact-video, regional catalog and transliterated title sources together, keeping responsive results and prioritizing synchronized lyrics.\n- Add additional regional timed lyric catalogs and timed video-caption fallback when a catalog has no match.\n- Refresh the music client version from its service page so exact-video lyric requests remain compatible as that service changes.\n- Cancel an old track’s lyric lookup cleanly when playback changes, so results cannot overwrite the current lyric state.\n- Keep each playlist track linked to its exact video so source-based lyrics lookup works for individual songs.\n- Search lyrics catalogs with native-script and Latin transliterations for Tamil and other Indian languages.\n- Prefer time-synchronized lyrics when available and avoid false line highlighting for plain lyrics.\n- Replace saved plain lyrics with synchronized lyrics when a better match is found.\n- Prevent a crash when older saved tracks are opened or rescanned after adding optional lyric source metadata.\n- Keep older library records and backups compatible with the new lyric source field.\n\nHertix 1.0.22\n\n- Regional lyrics search now tries original-script and Tanglish queries and checks several closely matched YouTube Music sources.\n- Download playlists directly from YouTube search results.\n- Playlist retries skip completed tracks and retry failed tracks only. Older jobs recover completed tracks from saved files.\n- Show the Hertix symbol when song artwork is unavailable.\n- Make contextual popups and update notices more translucent so the page behind them remains visible.\n",
+        "url": "https://github.com/ravindran-dev/Hertix/releases/tag/v1.0.24",
+        "status": "stable",
+        "source": "ravindran-dev/Hertix",
+        "assets": [
+          {
+            "name": "app-release.apk",
+            "url": "https://github.com/ravindran-dev/Hertix/releases/download/v1.0.24/app-release.apk",
+            "size": 124967291,
+            "contentType": "application/vnd.android.package-archive",
+            "digest": "sha256:d050fdbc7afc15aedb14d15777e53f3ceab645aacddaf34fe687102677adf4e3"
+          }
+        ]
+      },
       {
         "version": "1.0.23",
         "tag": "v1.0.23",
@@ -350,45 +434,11 @@
             "digest": "sha256:5f70c54d96c8103e75596e28a7d82ed93bbfbb7c0f9ae51237432fed45198d3b"
           }
         ]
-      },
-      {
-        "version": "1.0.5",
-        "tag": "v1.0.5",
-        "date": "2026-11-08",
-        "summary": "**Full Changelog**: https://github.com/ravindran-dev/YTHub/compare/v1.0.4...v1.0.5",
-        "url": "https://github.com/ravindran-dev/Hertix/releases/tag/v1.0.5",
-        "status": "stable",
-        "source": "ravindran-dev/Hertix",
-        "assets": [
-          {
-            "name": "app-release.apk",
-            "url": "https://github.com/ravindran-dev/Hertix/releases/download/v1.0.5/app-release.apk",
-            "size": 124008803,
-            "contentType": "application/vnd.android.package-archive",
-            "digest": "sha256:5afc4e0796a9605ca60116ba619b95ded76b37a6c08430a82515f85d68bc6a88"
-          }
-        ]
-      },
-      {
-        "version": "1.0.4",
-        "tag": "v1.0.4",
-        "date": "2026-11-08",
-        "summary": "**Full Changelog**: https://github.com/ravindran-dev/YTHub/compare/v1.0.3...v1.0.4",
-        "url": "https://github.com/ravindran-dev/Hertix/releases/tag/v1.0.4",
-        "status": "stable",
-        "source": "ravindran-dev/Hertix",
-        "assets": [
-          {
-            "name": "app-release.apk",
-            "url": "https://github.com/ravindran-dev/Hertix/releases/download/v1.0.4/app-release.apk",
-            "size": 124002519,
-            "contentType": "application/vnd.android.package-archive",
-            "digest": "sha256:9e3e73e80e369441e9e5b6321d57d5bdb93d3379dcd0b38e375daee04128ea69"
-          }
-        ]
       }
     ],
     "tags": [
+      "ravindran-dev/Hertix:v1.0.25",
+      "ravindran-dev/Hertix:v1.0.24",
       "ravindran-dev/Hertix:v1.0.23",
       "ravindran-dev/Hertix:v1.0.22",
       "ravindran-dev/Hertix:v1.0.21",
@@ -406,9 +456,7 @@
       "ravindran-dev/Hertix:v1.0.9",
       "ravindran-dev/Hertix:v1.0.8",
       "ravindran-dev/Hertix:v1.0.7",
-      "ravindran-dev/Hertix:v1.0.6",
-      "ravindran-dev/Hertix:v1.0.5",
-      "ravindran-dev/Hertix:v1.0.4"
+      "ravindran-dev/Hertix:v1.0.6"
     ]
   },
   "localmind": {

@@ -41,8 +41,6 @@ export type Product = {
   releaseStatus?: "stable" | "preview" | "development" | "archived";
   repositoryUrls?: string[];
   license?: string;
-  /** The download comes in several files: buttons lead to the download list instead of the first file. */
-  splitDownload?: { label: string };
   screenshotShape?: "portrait" | "landscape";
 };
 
@@ -60,27 +58,24 @@ export const products: Product[] = [
     icon: "/products/dmon.png",
     accent: "#b8f53d",
     license: "MIT",
-    latestTag: "0.2.0-preview.1",
+    latestTag: "0.2.0-preview.2",
     releaseDate: "2026-12-12",
     positioning: "Own your space. An Arch-based Linux with a keyboard-first SwayFX desktop.",
     description: "Dmon Linux is an Arch Linux based distribution with its own installer, package set and Wayland desktop. This is an early preview: try it in a virtual machine or on a spare drive, and back up before installing.",
     platforms: ["x86_64 PCs (UEFI)"],
     languages: ["Python", "Shell", "CSS", "QML"],
     stack: ["Arch Linux", "archiso", "SwayFX", "Waybar", "GTK 3", "GRUB"],
-    splitDownload: { label: "Download ISO preview (4.1 GB)" },
     primaryAction: { label: "Installation guide", href: "#install" },
     downloads: [
-      { label: "Full ISO, part 1 of 3", platform: "x86_64 PC, UEFI", format: "PART", url: "https://github.com/ravindran-dev/Dmon/releases/download/v0.2.0-preview.1/dmon-linux-2026.12.11-x86_64-full.iso.part01", size: 1610612736, sha256: "ea0248a5488f85dfbc8838a6361461a48effb18d3115512534c7813d388b988c", status: "preview", architecture: "x86_64" },
-      { label: "Full ISO, part 2 of 3", platform: "x86_64 PC, UEFI", format: "PART", url: "https://github.com/ravindran-dev/Dmon/releases/download/v0.2.0-preview.1/dmon-linux-2026.12.11-x86_64-full.iso.part02", size: 1610612736, sha256: "37ebb609489f3692d76d9e7569873deb876394ed84f3a61f20304420ad9dfe87", status: "preview", architecture: "x86_64" },
-      { label: "Full ISO, part 3 of 3", platform: "x86_64 PC, UEFI", format: "PART", url: "https://github.com/ravindran-dev/Dmon/releases/download/v0.2.0-preview.1/dmon-linux-2026.12.11-x86_64-full.iso.part03", size: 1203949568, sha256: "e3b0423e72c46547d311deaf946ea2f57853e463c0e26759148f4866b4297cba", status: "preview", architecture: "x86_64" },
-      { label: "Checksums for the three parts", platform: "Checksum file", format: "SHA256", url: "https://github.com/ravindran-dev/Dmon/releases/download/v0.2.0-preview.1/dmon-linux-2026.12.11-x86_64-full.iso.parts.sha256", size: 333, status: "preview", architecture: "x86_64" },
-      { label: "Checksum for the assembled ISO", platform: "Checksum file", format: "SHA256", url: "https://github.com/ravindran-dev/Dmon/releases/download/v0.2.0-preview.1/dmon-linux-2026.12.11-x86_64-full.iso.sha256", size: 104, status: "preview", architecture: "x86_64" },
+      { label: "Full ISO (one file)", platform: "x86_64 PC, UEFI", format: "ISO", url: "https://downloads.sourceforge.net/project/dmon-linux/dmon-linux-2026.12.12-x86_64-full.iso", size: 4425175040, sha256: "e5969b7351a8e8dfe79c25dda2ab5e7ec12b3a7b18e5b4afdef22754adad93f3", status: "preview", architecture: "x86_64" },
+      { label: "Checksum for the ISO", platform: "Checksum file", format: "SHA256", url: "https://downloads.sourceforge.net/project/dmon-linux/dmon-linux-2026.12.12-x86_64-full.iso.sha256", size: 104, status: "preview", architecture: "x86_64" },
     ],
     releaseHistory: [
+      { version: "0.2.0-preview.2", date: "2026-12-12", summary: "Fixes the missing bar and wallpaper on installed systems; arrow-key installer menu, power profile popup and a loader while files open.", url: "https://sourceforge.net/projects/dmon-linux/files/" },
       { version: "0.2.0-preview.1", date: "2026-12-12", summary: "First public preview: Full ISO with offline Standard and Minimal installs.", url: "https://github.com/ravindran-dev/Dmon/releases/tag/v0.2.0-preview.1" },
     ],
     features: [
-      { title: "Guided installer", description: "A step-by-step terminal installer. Nothing is written to any disk until you review the plan and type the target disk's name." },
+      { title: "Guided installer", description: "A terminal installer with an arrow-key menu and search. Nothing is written to any disk until you review the plan and type the target disk's name." },
       { title: "Four ways to install", description: "Free space next to Windows, a portable system on an external SSD, a clean disk, or manual partitions." },
       { title: "Works offline", description: "The Full ISO carries the packages for Standard and Minimal installs with Mesa graphics." },
       { title: "ext4 or btrfs, optional encryption", description: "Btrfs uses separate subvolumes. LUKS2 can encrypt the root filesystem. Swap can be zram, a swapfile or none." },
@@ -89,11 +84,10 @@ export const products: Product[] = [
     ],
     architecture: "An archiso profile builds the live image. Dmon's own packages hold the desktop, settings, branding and installer. The installer plans the disk layout, shows it for review, then partitions, installs packages and configures the boot loader.",
     install: [
-      { label: "1. Download", command: "gh release download v0.2.0-preview.1 -R ravindran-dev/Dmon", note: "Needs the GitHub CLI and about 8.3 GB free for the parts plus the assembled ISO. Without it, use the download buttons above or the curl tab." },
-      { label: "1. Download with curl", command: "base=https://github.com/ravindran-dev/Dmon/releases/download/v0.2.0-preview.1\niso=dmon-linux-2026.12.11-x86_64-full.iso\nfor f in $iso.part01 $iso.part02 $iso.part03 $iso.parts.sha256 $iso.sha256; do\n  curl -fL -C - -O \"$base/$f\"\ndone", note: "Linux. Resumes if interrupted." },
-      { label: "2. Assemble (Linux)", command: "iso=dmon-linux-2026.12.11-x86_64-full.iso\nsha256sum -c $iso.parts.sha256 &&\ncat $iso.part01 $iso.part02 $iso.part03 > $iso &&\nsha256sum -c $iso.sha256", note: "Continue only if the last line says OK." },
-      { label: "2. Assemble (Windows)", command: "cmd /c 'copy /b dmon-linux-2026.12.11-x86_64-full.iso.part01+dmon-linux-2026.12.11-x86_64-full.iso.part02+dmon-linux-2026.12.11-x86_64-full.iso.part03 dmon-linux-2026.12.11-x86_64-full.iso'\n(Get-FileHash .\\dmon-linux-2026.12.11-x86_64-full.iso -Algorithm SHA256).Hash.ToLower()", note: "PowerShell. The hash must be 5ee15b9296742f00ef8f11ae44f94581b9db9f682c38cdf8861566be8ea13938" },
-      { label: "3. Write the USB stick", command: "lsblk -o NAME,SIZE,MODEL,TRAN\nsudo dd if=dmon-linux-2026.12.11-x86_64-full.iso of=/dev/sdX bs=4M status=progress oflag=sync", note: "Everything on the stick is erased. Replace sdX with the stick's name from lsblk. On Windows use Ventoy, Rufus (DD mode) or balenaEtcher." },
+      { label: "1. Download", command: "curl -fL -C - -O https://downloads.sourceforge.net/project/dmon-linux/dmon-linux-2026.12.12-x86_64-full.iso\ncurl -fLO https://downloads.sourceforge.net/project/dmon-linux/dmon-linux-2026.12.12-x86_64-full.iso.sha256", note: "About 4.1 GB, one file. Resumes if interrupted. The download button above does the same." },
+      { label: "2. Verify (Linux)", command: "sha256sum -c dmon-linux-2026.12.12-x86_64-full.iso.sha256", note: "Continue only if it says OK." },
+      { label: "2. Verify (Windows)", command: "(Get-FileHash .\\dmon-linux-2026.12.12-x86_64-full.iso -Algorithm SHA256).Hash.ToLower()", note: "PowerShell. The hash must be e5969b7351a8e8dfe79c25dda2ab5e7ec12b3a7b18e5b4afdef22754adad93f3" },
+      { label: "3. Write the USB stick", command: "lsblk -o NAME,SIZE,MODEL,TRAN\nsudo dd if=dmon-linux-2026.12.12-x86_64-full.iso of=/dev/sdX bs=4M status=progress oflag=sync", note: "Everything on the stick is erased. Replace sdX with the stick's name from lsblk. On Windows use Ventoy, Rufus (DD mode) or balenaEtcher." },
       { label: "4. Install", command: "sudo dmon-install", note: "Turn Secure Boot off, boot from the stick (usually F12, F8, F11 or Esc) and choose Start Dmon Installer. The installer opens by itself; the command reopens it." },
     ],
     detailSections: [
@@ -109,16 +103,18 @@ export const products: Product[] = [
         { title: "Clean install", description: "Erases the selected disk completely." },
         { title: "Manual", description: "Assign existing partitions or free regions to mount points. Only partitions you mark for formatting are formatted." },
       ] },
-      { eyebrow: "Testing", title: "What has been tested", intro: "All results are from virtual machines. The install runs used a test build of the image with the same installer plus an automation hook.", items: [
-        { title: "Passed", description: "Release ISO booted from emulated USB. Offline installs passed with ext4, btrfs, a portable external disk and free space beside a simulated Windows layout, and each installed system booted." },
+      { eyebrow: "Testing", title: "What has been tested", intro: "All results are from virtual machines.", items: [
+        { title: "Passed on this image", description: "A clean offline ext4 install; the installed system booted with its bar, wallpaper and power popup." },
+        { title: "Passed on an earlier test build", description: "Offline installs with btrfs, a portable external disk and free space beside a simulated Windows layout." },
         { title: "Refused correctly", description: "A disk that was too small was rejected without anything being written to it." },
         { title: "Not tested yet", description: "Installation on physical hardware, clean-chroot package builds and Secure Boot." },
-        { title: "Preview limits", description: "Signed with a development package key, no public Dmon update repository yet, and the image predates some of the latest desktop fixes." },
+        { title: "Preview limits", description: "No image viewer or working file manager is installed yet. Signed with a development package key and there is no public Dmon update repository." },
       ] },
     ],
     systemRequirements: ["x86_64 CPU", "4 GB RAM minimum, 8 GB or more recommended", "20 GB storage (Minimal) or 30 GB (Standard); 64 GB SSD recommended", "UEFI with Secure Boot turned off", "Internet connection only for Developer, Creator, Gaming or the NVIDIA driver"],
     screenshotShape: "landscape",
     screenshots: [
+      { src: "/products/dmon-desktop.jpg", alt: "Installed Dmon Linux desktop", caption: "Installed desktop, captured in a virtual machine" },
       { src: "/products/dmon-installer.png", alt: "Dmon Linux installer main menu", caption: "Installer, captured in a virtual machine" },
       { src: "/products/dmon-boot.jpg", alt: "Dmon Genesis boot menu", caption: "Dmon Genesis boot menu" },
       { src: "/products/dmon-boot-spotlight.jpg", alt: "Dmon Genesis Spotlight boot menu", caption: "Genesis Spotlight variant" },

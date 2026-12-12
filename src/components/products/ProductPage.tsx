@@ -132,19 +132,12 @@ export function ProductPage({ product }: { product: Product }) {
 
               {/* CTAs */}
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                {product.splitDownload ? (
-                  <a
-                    href="#downloads"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-pixel uppercase tracking-wider pixel-btn-primary"
-                  >
-                    <Download size={16} /> {product.splitDownload.label}
-                  </a>
-                ) : hasDownloads && primaryDownload ? (
+                {hasDownloads && primaryDownload ? (
                   <a
                     href={primaryDownload.url}
                     className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-pixel uppercase tracking-wider pixel-btn-primary"
                   >
-                    <Download size={16} /> Download {primaryDownload.format} ({(primaryDownload.size / (1024 * 1024)).toFixed(0)}MB)
+                    <Download size={16} /> Download {primaryDownload.format} ({primaryDownload.size >= 1024 ** 3 ? `${(primaryDownload.size / 1024 ** 3).toFixed(1)} GB` : `${(primaryDownload.size / 1024 ** 2).toFixed(0)}MB`})
                   </a>
                 ) : (
                   <a

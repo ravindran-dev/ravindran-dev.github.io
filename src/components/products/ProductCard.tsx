@@ -88,15 +88,7 @@ export function ProductCard({ product }: { product: Product }) {
         >
           Explore Release <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </Link>
-        {product.splitDownload ? (
-          <Link
-            href={`/${product.slug}#downloads`}
-            className="inline-flex items-center gap-1.5 rounded-none bg-surface-muted px-2.5 py-1 text-xs font-mono font-medium text-foreground border-2 border-border transition-colors hover:border-[#ffe17c] hover:text-[#ffe17c]"
-          >
-            <ArrowDownToLine size={13} className="text-[#ffe17c]" />
-            <span>ISO</span>
-          </Link>
-        ) : hasDownloads && primaryDownload ? (
+        {hasDownloads && primaryDownload ? (
           <a
             href={primaryDownload.url}
             className="inline-flex items-center gap-1.5 rounded-none bg-surface-muted px-2.5 py-1 text-xs font-mono font-medium text-foreground border-2 border-border transition-colors hover:border-[#ffe17c] hover:text-[#ffe17c]"
