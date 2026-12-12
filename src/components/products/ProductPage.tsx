@@ -119,7 +119,7 @@ export function ProductPage({ product }: { product: Product }) {
                 </div>
               </div>
 
-              <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl xl:text-6xl text-foreground dark:text-white leading-[1.1]">
+              <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl xl:text-6xl text-white leading-[1.1]">
                 {product.name}
               </h1>
 
@@ -132,7 +132,14 @@ export function ProductPage({ product }: { product: Product }) {
 
               {/* CTAs */}
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                {hasDownloads && primaryDownload ? (
+                {product.splitDownload ? (
+                  <a
+                    href="#downloads"
+                    className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold uppercase tracking-wider bg-[#ffe17c] hover:bg-[#f5d45d] text-[#171e19] shadow-md transition-transform hover:-translate-y-0.5"
+                  >
+                    <Download size={16} /> {product.splitDownload.label}
+                  </a>
+                ) : hasDownloads && primaryDownload ? (
                   <a
                     href={primaryDownload.url}
                     className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold uppercase tracking-wider bg-[#ffe17c] hover:bg-[#f5d45d] text-[#171e19] shadow-md transition-transform hover:-translate-y-0.5"
@@ -168,24 +175,24 @@ export function ProductPage({ product }: { product: Product }) {
               {/* Hero facts strip */}
               <div className="mt-10 grid grid-cols-2 gap-4 border-t border-[#171e19]/10 dark:border-white/10 pt-5 sm:grid-cols-4">
                 <div>
-                  <span className="block text-[10px] font-mono uppercase tracking-wider text-muted dark:text-[#b7c6c2]">Release Version</span>
-                  <strong className="mt-1 block text-xs font-semibold text-foreground dark:text-white">{version}</strong>
+                  <span className="block text-[10px] font-mono uppercase tracking-wider text-[#b7c6c2]">Release Version</span>
+                  <strong className="mt-1 block text-xs font-semibold text-white">{version}</strong>
                 </div>
                 <div>
-                  <span className="block text-[10px] font-mono uppercase tracking-wider text-muted dark:text-[#b7c6c2]">Architecture</span>
-                  <strong className="mt-1 block text-xs font-semibold text-foreground dark:text-white">
+                  <span className="block text-[10px] font-mono uppercase tracking-wider text-[#b7c6c2]">Architecture</span>
+                  <strong className="mt-1 block text-xs font-semibold text-white">
                     {product.downloads?.[0]?.architecture ?? (product.platforms[0]?.includes("ARM") ? "ARM64" : "Universal / Multi")}
                   </strong>
                 </div>
                 <div>
-                  <span className="block text-[10px] font-mono uppercase tracking-wider text-muted dark:text-[#b7c6c2]">Platforms</span>
-                  <strong className="mt-1 block text-xs font-semibold text-foreground dark:text-white truncate">
+                  <span className="block text-[10px] font-mono uppercase tracking-wider text-[#b7c6c2]">Platforms</span>
+                  <strong className="mt-1 block text-xs font-semibold text-white truncate">
                     {product.platforms[0]?.split("(")[0].trim()}
                   </strong>
                 </div>
                 <div>
-                  <span className="block text-[10px] font-mono uppercase tracking-wider text-muted dark:text-[#b7c6c2]">License</span>
-                  <strong className="mt-1 block text-xs font-semibold text-foreground dark:text-white">Open Source (MIT/GPL)</strong>
+                  <span className="block text-[10px] font-mono uppercase tracking-wider text-[#b7c6c2]">License</span>
+                  <strong className="mt-1 block text-xs font-semibold text-white">{product.license ?? "Open Source (MIT/GPL)"}</strong>
                 </div>
               </div>
             </div>
@@ -311,7 +318,7 @@ export function ProductPage({ product }: { product: Product }) {
                         </h3>
                       </div>
                       <span className="rounded-full border border-border bg-surface-muted px-2 py-0.5 text-[10px] font-mono text-muted">
-                        {(asset.size / (1024 * 1024)).toFixed(1)} MiB
+                        {asset.size < 1024 * 1024 ? `${Math.max(1, Math.round(asset.size / 1024))} KiB` : `${(asset.size / (1024 * 1024)).toFixed(1)} MiB`}
                       </span>
                     </div>
 
@@ -528,10 +535,10 @@ export function ProductPage({ product }: { product: Product }) {
               </div>
               <span className="text-xs text-muted">Live captures from physical &amp; virtual test environments</span>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className={`grid gap-4 sm:grid-cols-2 ${product.screenshotShape === "landscape" ? "" : "lg:grid-cols-4"}`}>
               {product.screenshots.map((shot) => (
                 <figure key={shot.src} className="overflow-hidden rounded-xl border border-border bg-card">
-                  <div className="relative aspect-[9/16] bg-black/40 flex items-center justify-center p-2">
+                  <div className={`relative ${product.screenshotShape === "landscape" ? "aspect-[16/10]" : "aspect-[9/16]"} bg-black/40 flex items-center justify-center p-2`}>
                     <Image src={shot.src} alt={shot.alt} fill className="object-contain p-2" />
                   </div>
                   <figcaption className="border-t border-border p-3 text-center text-xs font-mono text-muted">
