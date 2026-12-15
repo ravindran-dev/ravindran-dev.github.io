@@ -67,7 +67,9 @@ export function ProductPage({ product }: { product: Product }) {
     setTimeout(() => setCopiedText(null), 2000);
   };
 
-  const version = product.latestTag ? `v${product.latestTag}` : "Developer Preview";
+  const version = product.latestTag
+    ? /^\d/.test(product.latestTag) ? `v${product.latestTag}` : product.latestTag
+    : "Developer Preview";
   const hasDownloads = Boolean(product.downloads?.length);
   const primaryDownload = product.downloads?.[0];
 
@@ -137,7 +139,7 @@ export function ProductPage({ product }: { product: Product }) {
                     href={primaryDownload.url}
                     className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-pixel uppercase tracking-wider pixel-btn-primary"
                   >
-                    <Download size={16} /> Download {primaryDownload.format} ({primaryDownload.size >= 1024 ** 3 ? `${(primaryDownload.size / 1024 ** 3).toFixed(1)} GB` : `${(primaryDownload.size / 1024 ** 2).toFixed(0)}MB`})
+                    <Download size={16} /> Download {product.releaseDownloads ? primaryDownload.label : primaryDownload.format} ({primaryDownload.size >= 1024 ** 3 ? `${(primaryDownload.size / 1024 ** 3).toFixed(1)} GB` : `${(primaryDownload.size / 1024 ** 2).toFixed(0)}MB`})
                   </a>
                 ) : (
                   <a
@@ -152,7 +154,7 @@ export function ProductPage({ product }: { product: Product }) {
                   href="#install"
                   className="inline-flex items-center gap-2 pixel-btn-secondary border-white/25 bg-surface-muted dark:bg-white/5 px-4 py-2.5 text-xs font-medium text-foreground dark:text-white hover:bg-black/5 dark:hover:bg-white/10"
                 >
-                  <Code2 size={15} /> Installation &amp; SDK
+                  <Code2 size={15} /> {product.installActionLabel ? `Install ${product.installActionLabel}` : "Installation & SDK"}
                 </a>
 
                 {product.documentation?.length > 0 && (
@@ -180,7 +182,7 @@ export function ProductPage({ product }: { product: Product }) {
                 <div>
                   <span className="block text-[10px] font-pixel uppercase tracking-wider text-[#b7c6c2]">Platforms</span>
                   <strong className="mt-1 block text-xs font-semibold text-white truncate">
-                    {product.platforms[0]?.split("(")[0].trim()}
+                    {product.releaseDownloads ? product.platforms.join(" · ") : product.platforms[0]?.split("(")[0].trim()}
                   </strong>
                 </div>
                 <div>
@@ -574,7 +576,7 @@ export function ProductPage({ product }: { product: Product }) {
               </h2>
             </div>
             <span className="font-mono text-xs text-muted">
-              {product.latestTag ? `Verified tag v${product.latestTag}` : "Source Repository Setup"}
+              {product.latestTag ? `Release tag ${version}` : "Source Repository Setup"}
             </span>
           </div>
 

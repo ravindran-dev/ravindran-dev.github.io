@@ -20,6 +20,23 @@ export function getPublishedProduct(product: Product): Product {
   const stable = releases.find((release) => release.status === "stable") ?? latestRelease;
   const tagVersion = live.tags?.[0]?.split(":").pop()?.replace(/^v/, "");
 
+  const platformDownloads = product.releaseDownloads?.flatMap(({ pattern, ...display }) => {
+    const name = new RegExp(pattern);
+    for (const release of releases) {
+      const asset = release.assets.find((candidate) => name.test(candidate.name));
+      if (asset) {
+        return [{
+          ...display,
+          url: asset.url,
+          size: asset.size,
+          sha256: asset.digest?.replace(/^sha256:/, ""),
+          status: release.status === "preview" ? "preview" as const : "stable" as const,
+        }];
+      }
+    }
+    return [];
+  });
+
   const fallbackDownloads = stable?.assets
     ?.filter((asset) => !/\.ya?ml$|\.json$|\.txt$|\.sig$|\.sha256$/i.test(asset.name))
     .map((asset) => ({
@@ -36,7 +53,7 @@ export function getPublishedProduct(product: Product): Product {
     ...product,
     latestTag: stable?.version ?? (!releases.length ? tagVersion ?? product.latestTag : product.latestTag),
     releaseDate: stable?.date || product.releaseDate,
-    downloads: product.downloads?.length ? product.downloads : fallbackDownloads?.length ? fallbackDownloads : product.downloads,
+    downloads: product.downloads?.length ? product.downloads : platformDownloads ?? fallbackDownloads,
     releaseHistory: releases.length ? releases.map((release) => ({ version: release.version, date: release.date, summary: release.summary, url: release.url })) : product.releaseHistory,
   };
 }

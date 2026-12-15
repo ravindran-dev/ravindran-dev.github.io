@@ -9,6 +9,7 @@ export type Product = {
   repository: string;
   sourcePublic?: boolean;
   primaryAction?: { label: string; href: string };
+  installActionLabel?: string;
   repositories?: { label: string; url: string }[];
   icon?: string;
   accent: string;
@@ -35,6 +36,7 @@ export type Product = {
     status?: "stable" | "preview" | "development";
     architecture?: string;
   }[];
+  releaseDownloads?: { pattern: string; label: string; platform: string; format: string; architecture: string }[];
   releaseHistory?: { version: string; date: string; summary: string; url: string }[];
   detailSections?: { title: string; eyebrow: string; intro: string; items: { title: string; description: string }[] }[];
   systemRequirements?: string[];
@@ -386,44 +388,53 @@ export const products: Product[] = [
   },
   {
     slug: "quantum-ide",
-    releaseStatus: "development",
+    releaseStatus: "stable",
     repositoryUrls: ["https://github.com/ravindran-dev/quantum"],
     name: "Quantum IDE",
     shortName: "Quantum",
     category: "Developer Tools",
     status: "Active development",
-    positioning: "A focused, offline-first coding workspace for Windows.",
-    description: "A native desktop IDE built around Monaco, a local Express service and an Electron shell.",
+    positioning: "An offline-first coding workspace for Linux and Windows.",
+    description: "Use a keyboard-driven terminal IDE on Linux or a desktop IDE with Monaco on Windows.",
     repository: "https://github.com/ravindran-dev/quantum",
     icon: "/products/quantum.png",
     accent: "#67d3cf",
-    developmentVersion: "2.1.0 (package manifest)",
-    platforms: ["Windows"],
+    installActionLabel: "Linux TUI",
+    platforms: ["Linux", "Windows"],
     languages: ["JavaScript", "Python", "C++", "Java"],
-    stack: ["Electron", "React", "Monaco Editor", "Express", "SQLite", "Firebase (optional)"],
+    stack: ["Rust", "Ratatui", "Electron", "React", "Monaco Editor", "Express", "SQLite"],
+    releaseDownloads: [
+      { pattern: "^QuantumIDE-Setup-[\\d.]+-x64\\.exe$", label: "Windows installer", platform: "Windows", format: "EXE", architecture: "x64" },
+      { pattern: "^QuantumIDE-Portable-x64\\.exe$", label: "Windows portable", platform: "Windows", format: "EXE", architecture: "x64" },
+      { pattern: "^quantumide-linux-x86_64$", label: "Linux TUI binary", platform: "Linux", format: "Binary", architecture: "x86-64" },
+      { pattern: "^quantumide-linux-aarch64$", label: "Linux TUI binary", platform: "Linux", format: "Binary", architecture: "ARM64" },
+    ],
     features: [
       { title: "Monaco editing", description: "Syntax-aware editing with a persistent local workspace." },
+      { title: "Terminal IDE", description: "The Linux TUI includes a file explorer, session history and an integrated test-case runner." },
       { title: "Run code locally", description: "The README documents C++, Python, Java and JavaScript execution through local toolchains." },
       { title: "Work offline", description: "Editing and local files work without a network connection; Firebase is described as optional sync and authentication." },
-      { title: "Desktop packaging path", description: "The repository includes Electron Builder configuration for Windows NSIS and portable packaging." },
+      { title: "Windows setup", description: "Choose the x64 installer with Start menu shortcuts or the portable executable." },
     ],
-    architecture: "Electron starts a local Express backend and the React frontend. Workspace files and history are stored locally; compiler and runtime availability depends on the Windows machine configuration.",
-    install: [{ label: "Build from source", command: "git clone https://github.com/ravindran-dev/quantum.git\ncd quantum\nnpm run install-all\nnpm run dev", note: "A packaged installer or portable release asset has not been verified. See the deployment guide for packaging details." }],
+    architecture: "The Linux edition runs in a terminal and invokes local toolchains. On Windows, Electron hosts the React editor and starts a local Express backend for workspace storage and code execution.",
+    install: [
+      { label: "Linux TUI", command: "curl -fsSL https://raw.githubusercontent.com/ravindran-dev/quantum/main/tui/install.sh | sh\nquantumide", note: "The installer adds the launcher and sets up missing C++, Python 3, and Java development tools on supported distributions." },
+      { label: "Windows from source", command: "git clone https://github.com/ravindran-dev/quantum.git\ncd quantum\nnpm ci\nnpm run install-all\nnpm run dist:win", note: "Use the Windows installer or portable download above to skip the source build." },
+    ],
     documentation: [
+      { label: "Linux TUI guide", url: "https://github.com/ravindran-dev/quantum/blob/main/tui/README.md" },
       { label: "Architecture", url: "https://github.com/ravindran-dev/quantum/blob/main/docs/architecture.md" },
       { label: "Deployment", url: "https://github.com/ravindran-dev/quantum/blob/main/docs/deployment.md" },
       { label: "Contributing", url: "https://github.com/ravindran-dev/quantum/blob/main/CONTRIBUTING.md" },
     ],
     faq: [
-      { question: "Is Quantum IDE available for macOS or Linux?", answer: "The repository describes and packages the application for Windows. Other platforms are not documented as supported." },
-      { question: "Can it compile code offline?", answer: "The app is described as offline-first, but language execution relies on the required compiler or runtime being available locally." },
-      { question: "Is 2.1.0 a released version?", answer: "No Git tag or published release was verified. 2.1.0 is the current package manifest version." },
+      { question: "Which edition should I download?", answer: "Choose the terminal IDE for x86-64 or ARM64 Linux, or the desktop installer or portable executable for x64 Windows." },
+      { question: "Can it compile code offline?", answer: "Yes. Language execution uses local compilers and runtimes. On Windows, install the C++, Python, or Java toolchains you use and add them to PATH." },
     ],
-    releaseNote: "No local Git tags or verified published release assets were found. Package manifests report 2.1.0; this is displayed as development metadata.",
-    systemRequirements: ["Windows is the documented desktop target", "Node.js/npm and the repository’s Electron build dependencies", "Local toolchains for execution: Node.js, Python, g++ and a Java JDK as needed", "Gemini API key only for the optional AI assistance features"],
+    systemRequirements: ["Linux x86-64 or ARM64 for the terminal edition", "Windows x64 for the desktop edition", "Local C++, Python or Java toolchains as needed on Windows", "Gemini API key only for optional AI assistance"],
     detailSections: [
       { eyebrow: "Editor and run loop", title: "A local coding workspace", intro: "Quantum combines a Monaco editor with a local workspace and a run console for selected language toolchains.", items: [{ title: "Languages", description: "Documented run support: JavaScript (Node.js), Python (python3), C++ (g++), and Java (javac/java). Availability depends on locally installed tools." }, { title: "Run console", description: "Captures standard input, output and errors, supports execution timeouts, and keeps a run history." }, { title: "AI assistance", description: "Gemini-powered explain, fix and code analysis are prompt-based tools. They require a GEMINI_API_KEY and are not an integrated debugger." }] },
-      { eyebrow: "Architecture", title: "Desktop shell, web editor", intro: "The app is an Electron desktop application with a React frontend and a local Express backend.", items: [{ title: "Workspace storage", description: "SQLite-backed local workspace/history components support an offline-first workflow." }, { title: "What is not present", description: "The inspected repository does not implement language servers, an integrated terminal, an extension marketplace or a debugger integration." }, { title: "Packaging", description: "Electron Builder is configured for Windows NSIS and portable output. No signed or published installer asset was found." }] },
+      { eyebrow: "Architecture", title: "Desktop shell, web editor", intro: "The Windows app uses an Electron shell with a React frontend and a local Express backend.", items: [{ title: "Workspace storage", description: "SQLite stores local workspace history for offline use." }, { title: "Packaging", description: "The x64 installer and portable executable include the app’s Node.js runtime." }] },
     ],
   },
   {

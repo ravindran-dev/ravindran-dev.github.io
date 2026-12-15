@@ -502,5 +502,179 @@
     "tags": [
       "ravindran-dev/keynix:v0.1.0"
     ]
+  },
+  "quantum-ide": {
+    "syncedAt": "2026-12-15T17:58:04.102Z",
+    "releases": [
+      {
+        "version": "windows-v2.1.0",
+        "tag": "windows-v2.1.0",
+        "date": "2026-12-15",
+        "summary": "QuantumIDE Desktop for Windows x64 includes the Node.js runtime used by the app.\n\n- The setup executable installs QuantumIDE and adds a Start menu shortcut.\n- The portable executable runs without an installer.\n- `SHA256SUMS.txt` contains the checksums for both files.\n\nInstall the C++, Python or Java toolchains you need for those languages. The Windows executables are unsigned.\n\nSee the [QuantumIDE product page](https://ravindran-dev.github.io/quantum-ide/) for Windows and Linux options.\n",
+        "url": "https://github.com/ravindran-dev/quantum/releases/tag/windows-v2.1.0",
+        "status": "stable",
+        "source": "ravindran-dev/quantum",
+        "assets": [
+          {
+            "name": "QuantumIDE-Portable-x64.exe",
+            "url": "https://github.com/ravindran-dev/quantum/releases/download/windows-v2.1.0/QuantumIDE-Portable-x64.exe",
+            "size": 156176075,
+            "contentType": "application/octet-stream",
+            "digest": "sha256:0b6044da8c23cdb88c596776d15a093a516948c88ba1a1832a44ec6853fb435c"
+          },
+          {
+            "name": "QuantumIDE-Setup-2.1.0-x64.exe",
+            "url": "https://github.com/ravindran-dev/quantum/releases/download/windows-v2.1.0/QuantumIDE-Setup-2.1.0-x64.exe",
+            "size": 156781704,
+            "contentType": "application/octet-stream",
+            "digest": "sha256:c951c1cb068ffa6d49db20930edf9e99a056aa8bdb606ce9dbbf373f0141b3ec"
+          },
+          {
+            "name": "SHA256SUMS.txt",
+            "url": "https://github.com/ravindran-dev/quantum/releases/download/windows-v2.1.0/SHA256SUMS.txt",
+            "size": 191,
+            "contentType": "text/plain; charset=utf-8",
+            "digest": "sha256:3d72b750c60ded73fd730c4153a063aa18cb17b215b2496124fc1e4d6b93bf3d"
+          }
+        ]
+      },
+      {
+        "version": "tui-v0.1.2",
+        "tag": "tui-v0.1.2",
+        "date": "2026-12-15",
+        "summary": "QuantumIDE TUI 0.1.2\n\nThe desktop launcher now opens QuantumIDE with its own dark Kitty profile, including the blue accent colors and image logo. The installer sets up Kitty where available and leaves the desktop's fallback terminal available. Launching from the app menu or Open With applies the theme even when the surrounding session disables terminal colors.\n\n## Install or upgrade\n\n```sh\ncurl -fsSL 'https://github.com/ravindran-dev/quantum/releases/download/tui-v0.1.2/install-quantumide.sh?download=1' | sh\n```\n\nThen reopen **QuantumIDE TUI** from the app menu. Builds are available for x86-64 and ARM64 Linux.",
+        "url": "https://github.com/ravindran-dev/quantum/releases/tag/tui-v0.1.2",
+        "status": "stable",
+        "source": "ravindran-dev/quantum",
+        "assets": [
+          {
+            "name": "install-quantumide.sh",
+            "url": "https://github.com/ravindran-dev/quantum/releases/download/tui-v0.1.2/install-quantumide.sh",
+            "size": 6392,
+            "contentType": "application/x-shellscript",
+            "digest": "sha256:48fdea3ac57f6bf844854be2fe3a11b62a62fd513f655cc2572e9969524b81a8"
+          },
+          {
+            "name": "quantumide-linux-aarch64",
+            "url": "https://github.com/ravindran-dev/quantum/releases/download/tui-v0.1.2/quantumide-linux-aarch64",
+            "size": 4881768,
+            "contentType": "application/octet-stream",
+            "digest": "sha256:42bb519f5d29d8c834fe775add8e8e31e18a4b676a401a85f60715e14e50b19a"
+          },
+          {
+            "name": "quantumide-linux-aarch64.sha256",
+            "url": "https://github.com/ravindran-dev/quantum/releases/download/tui-v0.1.2/quantumide-linux-aarch64.sha256",
+            "size": 91,
+            "contentType": "application/octet-stream",
+            "digest": "sha256:c1e3a3294993b9b73c987e712d3aaefa48d97560b684ba354fca6b1a67798838"
+          },
+          {
+            "name": "quantumide-linux-x86_64",
+            "url": "https://github.com/ravindran-dev/quantum/releases/download/tui-v0.1.2/quantumide-linux-x86_64",
+            "size": 5001776,
+            "contentType": "application/octet-stream",
+            "digest": "sha256:b0308cb18085ed7a4618e8bb83cdf7add48c6ef6c1f9e58bc55fbf7ad9d1de37"
+          },
+          {
+            "name": "quantumide-linux-x86_64.sha256",
+            "url": "https://github.com/ravindran-dev/quantum/releases/download/tui-v0.1.2/quantumide-linux-x86_64.sha256",
+            "size": 90,
+            "contentType": "application/octet-stream",
+            "digest": "sha256:9b0e67664e92a22f07b3e62e770755e6fd13769844fb62505feba4cd538ac76c"
+          }
+        ]
+      },
+      {
+        "version": "tui-v0.1.1",
+        "tag": "tui-v0.1.1",
+        "date": "2026-12-15",
+        "summary": "QuantumIDE TUI 0.1.1\n\nThis release adds a desktop launcher and opens source files from the file manager's **Open With** menu. The installer sets up missing C++, Python 3, and Java development tools through the system package manager.\n\n```sh\ncurl -fsSL 'https://github.com/ravindran-dev/quantum/releases/download/tui-v0.1.1/install-quantumide.sh?download=1' | sh\n```\n\nOpen **QuantumIDE TUI** from your app menu after installation. Builds are available for x86-64 and ARM64, with SHA-256 checksums.",
+        "url": "https://github.com/ravindran-dev/quantum/releases/tag/tui-v0.1.1",
+        "status": "stable",
+        "source": "ravindran-dev/quantum",
+        "assets": [
+          {
+            "name": "install-quantumide.sh",
+            "url": "https://github.com/ravindran-dev/quantum/releases/download/tui-v0.1.1/install-quantumide.sh",
+            "size": 5320,
+            "contentType": "application/x-shellscript",
+            "digest": "sha256:9f4df89f4c3edc960223447f0158625a6a9273555b1acc0b0fab974562246617"
+          },
+          {
+            "name": "quantumide-linux-aarch64",
+            "url": "https://github.com/ravindran-dev/quantum/releases/download/tui-v0.1.1/quantumide-linux-aarch64",
+            "size": 4882856,
+            "contentType": "application/octet-stream",
+            "digest": "sha256:58d1bb9a6ea230ef1068632b3061b7d03a91280eb0aaff2e44edf94741c77158"
+          },
+          {
+            "name": "quantumide-linux-aarch64.sha256",
+            "url": "https://github.com/ravindran-dev/quantum/releases/download/tui-v0.1.1/quantumide-linux-aarch64.sha256",
+            "size": 91,
+            "contentType": "application/octet-stream",
+            "digest": "sha256:15ce11a96986bcc3a3e86216772ad925757d64536d92ba5f7909708c7a76601e"
+          },
+          {
+            "name": "quantumide-linux-x86_64",
+            "url": "https://github.com/ravindran-dev/quantum/releases/download/tui-v0.1.1/quantumide-linux-x86_64",
+            "size": 5002856,
+            "contentType": "application/octet-stream",
+            "digest": "sha256:ed9644fa1107dad7155d92e0c714c13226eea172e924f3f26ea33f7b8129692e"
+          },
+          {
+            "name": "quantumide-linux-x86_64.sha256",
+            "url": "https://github.com/ravindran-dev/quantum/releases/download/tui-v0.1.1/quantumide-linux-x86_64.sha256",
+            "size": 90,
+            "contentType": "application/octet-stream",
+            "digest": "sha256:2347e4d404ecd277aec6d3c77ef10fea25307a50aa496b530917b22381cae34b"
+          }
+        ]
+      },
+      {
+        "version": "tui-v0.1.0",
+        "tag": "tui-v0.1.0",
+        "date": "2026-12-15",
+        "summary": "Standalone QuantumIDE TUI for x86-64 and ARM64 Linux. See tui/README.md for installation.",
+        "url": "https://github.com/ravindran-dev/quantum/releases/tag/tui-v0.1.0",
+        "status": "stable",
+        "source": "ravindran-dev/quantum",
+        "assets": [
+          {
+            "name": "quantumide-linux-aarch64",
+            "url": "https://github.com/ravindran-dev/quantum/releases/download/tui-v0.1.0/quantumide-linux-aarch64",
+            "size": 4881736,
+            "contentType": "application/octet-stream",
+            "digest": "sha256:1807bdad3504fa3c0166ba1a4331bcc4137f75a8da18526eef0bfca7579df323"
+          },
+          {
+            "name": "quantumide-linux-aarch64.sha256",
+            "url": "https://github.com/ravindran-dev/quantum/releases/download/tui-v0.1.0/quantumide-linux-aarch64.sha256",
+            "size": 91,
+            "contentType": "application/octet-stream",
+            "digest": "sha256:1d212b72e608ce37894564b747c4f69a7c41911f1abace6bab2a06750b25548c"
+          },
+          {
+            "name": "quantumide-linux-x86_64",
+            "url": "https://github.com/ravindran-dev/quantum/releases/download/tui-v0.1.0/quantumide-linux-x86_64",
+            "size": 5001816,
+            "contentType": "application/octet-stream",
+            "digest": "sha256:c38f47fae7f253910ad255abfb4275a3f9a43b18f7bd63133427408157dfe997"
+          },
+          {
+            "name": "quantumide-linux-x86_64.sha256",
+            "url": "https://github.com/ravindran-dev/quantum/releases/download/tui-v0.1.0/quantumide-linux-x86_64.sha256",
+            "size": 90,
+            "contentType": "application/octet-stream",
+            "digest": "sha256:a59f180f28161ed1af9e361f643b7ad628bd59e051a37aa639c40af6368eec17"
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "ravindran-dev/quantum:windows-v2.1.0",
+      "ravindran-dev/quantum:tui-v0.1.2",
+      "ravindran-dev/quantum:tui-v0.1.1",
+      "ravindran-dev/quantum:tui-v0.1.0"
+    ]
   }
 }
