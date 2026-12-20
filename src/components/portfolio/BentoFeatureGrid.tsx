@@ -200,7 +200,7 @@ export function BentoFeatureGrid() {
           <div className="mt-6 pt-5 border-t-2 border-[#171e19]/15 dark:border-white/15 space-y-3">
             <div className="p-3 rounded-none bg-[#f8f9fa] dark:bg-[#171e19] border-2 border-[#171e19]/15 dark:border-white/15 flex items-center justify-between text-xs font-mono">
               <span className="text-muted">PRECISION / FPS</span>
-              <span className="font-bold text-foreground dark:text-white">96% mAP @ 62 FPS</span>
+              <span className="font-bold text-foreground dark:text-white">96% mAP @ 30+ FPS</span>
             </div>
             <Link
               href="/projects"

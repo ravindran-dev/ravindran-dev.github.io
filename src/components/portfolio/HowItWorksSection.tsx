@@ -18,7 +18,7 @@ export function HowItWorksSection() {
       num: "02",
       title: "EDGE AI QUANTIZATION & AGENT RUNTIMES",
       eyebrow: "INTELLIGENCE · LOCAL RUNTIMES",
-      desc: "Quantizing neural vision pipelines into sub-1 GFLOP TensorRT INT8 engines achieving 60+ FPS on embedded drone chips. Deploying private LLM orchestrators locked to loopback sockets (127.0.0.1:8420) with zero cloud data leakage.",
+      desc: "Quantizing neural vision pipelines into sub-1 GFLOP TensorRT INT8 engines achieving 30+ FPS on embedded drone chips. Deploying private LLM orchestrators locked to loopback sockets (127.0.0.1:8420) with zero cloud data leakage.",
       tags: ["TensorRT INT8", "Sub-1 GFLOP", "PyTorch", "127.0.0.1:8420", "FastAPI", "Ollama"],
     },
     {

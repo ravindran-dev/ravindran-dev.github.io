@@ -11,27 +11,27 @@ export function TestimonialCards() {
     {
       stars: 5,
       quote:
-        "Ranked in top 2.4% globally with a 2085 peak rating across 500+ algorithmic challenges. Deep mastery of concurrent pipelines, memory safety, and graph theory.",
+        "LeetCode Knight badge holder (2085 peak rating), CodeChef 3★ (1716), Codeforces (1135), and ICPC 2025 Preliminary Contest Global Rank 2605.",
       name: "LEETCODE KNIGHT",
-      role: "Peak Rating 2085 · Top 2.4%",
+      role: "Peak Rating 2085 · ICPC Rank 2605",
       avatar: "/photo.png",
       isCenter: false,
     },
     {
       stars: 5,
       quote:
-        "Contributed core memory-safety patches and automated regression fuzz tests to Amazon AWS s2n-tls, safeguarding enterprise TLS cryptographic communications.",
+        "Contributed patches to AWS s2n-tls (C, TLS 1.3 implementation), addressing documentation gaps and correctness issues reviewed and merged by maintainers.",
       name: "AMAZON AWS S2N-TLS",
-      role: "Open Source Core Contributor",
+      role: "Open Source Contributor",
       avatar: "/photo.png",
       isCenter: true,
     },
     {
       stars: 5,
       quote:
-        "1st place across national hackathons for engineering sub-1 GFLOP drone vision models, achieving 96% mAP and 62 FPS with TensorRT INT8 quantization.",
-      name: "3X HACKATHON CHAMPION",
-      role: "National Autonomous Systems",
+        "Won Ti Forge Hackathon (Rs. 50,000), AI for Sustainability ($125 + 300 AED vouchers), and 1st place at ServiceNow Bootcamp among 20 finalist teams.",
+      name: "3X HACKATHON WINNER",
+      role: "Top 10 Finalist · TGF 2.0 TechSprint",
       avatar: "/photo.png",
       isCenter: false,
     },

@@ -36,7 +36,7 @@ export function ProblemSolutionSection() {
     },
     {
       title: "Sub-1 GFLOP Edge AI Quantization",
-      desc: "TensorRT INT8 engine running real-time drone vision at 96% mAP and 62 FPS.",
+      desc: "TensorRT INT8 engine running real-time drone vision at 96% mAP and 30+ FPS.",
     },
     {
       title: "Sandboxed Distro Toolchains (Archon)",

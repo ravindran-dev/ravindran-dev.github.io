@@ -44,7 +44,7 @@ const CURRENT_INTERESTS = [
 ];
 
 const SELECTED_MILESTONES = [
-  { metric: "2085", label: "LeetCode Knight (Top 1.5%)" },
+  { metric: "2085", label: "LeetCode Knight Badge Holder" },
   { metric: "AWS", label: "s2n-tls Open Source Contributor" },
   { metric: "3x", label: "Hackathon Winner (Ti Forge, ServiceNow, AI)" },
   { metric: "2605", label: "ICPC 2025 Preliminary Global Rank" },
